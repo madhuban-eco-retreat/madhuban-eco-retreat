@@ -275,8 +275,33 @@ export default function MadhubanLandingPage({ variant = "weekend" }) {
     }, 50);
   }, []);
 
+  const SLUG_MAP = {
+    "glamping": "glamping-tents",
+    "mud-standard": "mud-house-standard",
+    "mud-premium": "mud-house-premium",
+    "safari": "safari-tent",
+    "pool-villa": "pool-side-villa",
+  };
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (tab === "overnight") {
+      if (!stayType || stayType === "recommend") {
+        alert("Please select a room type to check availability.");
+        return;
+      }
+      if (stayType === "camping") {
+        const msg = encodeURIComponent("Hi, I am interested in Camping at Madhuban Eco Retreat. Please share availability and details.");
+        window.open("https://wa.me/919770558419?text=" + msg, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const slug = SLUG_MAP[stayType];
+      if (slug) {
+        const params = new URLSearchParams();
+        if (checkin) params.set("checkIn", checkin);
+        window.location.href = "/book/" + slug + (params.toString() ? "?" + params.toString() : "");
+        return;
+      }
+    }
     const trimmedName = name.trim();
     const trimmedPhone = phoneInput.trim();
     if (!trimmedName) {
@@ -950,3 +975,4 @@ export default function MadhubanLandingPage({ variant = "weekend" }) {
     </main>
   );
 }
+

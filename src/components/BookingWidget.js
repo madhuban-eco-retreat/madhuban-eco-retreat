@@ -23,9 +23,17 @@ const BookingWidget = () => {
     const checkOutStr = checkOut ? checkOut.toISOString().split("T")[0] : "";
 
     // Navigate to booking page with search parameters
-    router.push(
-      `/booking?checkIn=${checkInStr}&checkOut=${checkOutStr}&adults=${adults}&children=${children}&type=${accommodationType}`,
-    );
+    const SLUG_MAP = { "cottage": "safari-tent", "tent": "mud-house-standard", "treehouse": "pool-side-villa" };
+    if (accommodationType === "camping") {
+      const msg = encodeURIComponent("Hi, I am interested in Camping at Madhuban Eco Retreat.");
+      window.open("https://wa.me/919770558419?text=" + msg, "_blank");
+      return;
+    }
+    const slug = SLUG_MAP[accommodationType];
+    const destination = slug
+      ? `/book/${slug}?checkIn=${checkInStr}&checkOut=${checkOutStr}&adults=${adults}&children=${children}`
+      : `/stay-in-ratapani-tiger-reserve`;
+    router.push(destination);
   };
 
   return (

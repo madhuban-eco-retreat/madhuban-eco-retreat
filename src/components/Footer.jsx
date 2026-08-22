@@ -38,6 +38,7 @@ const Footer = () => {
   };
 
   return (
+<<<<<<< Updated upstream
     <footer className="bg-[rgb(110,97,70)] text-[#D1C8C1] pt-4 pb-8 footer-section">
       <div className="container mx-auto px-4">
         {/* Footer Top Section */}
@@ -65,6 +66,53 @@ const Footer = () => {
                   </p>
                 </div>
               </Link>
+=======
+    <footer role="contentinfo" className="bg-[#F5F0E8] border-t border-[#C8B99A]">
+      {/* Main columns */}
+      <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 lg:gap-8">
+          {/* Column 1 — Brand */}
+          <div className="space-y-5">
+            <Link
+              href="/"
+              className="flex items-center gap-3"
+              aria-label="Madhuban Eco Retreat — home"
+            >
+              <Image
+                src="/images/logo/madhuban-mark.webp"
+                alt=""
+                width={36}
+                height={36}
+              />
+              <span className="font-display text-2xl font-medium text-earth-brown leading-tight">
+                Madhuban Eco Retreat
+              </span>
+            </Link>
+
+            <address className="not-italic text-sm text-charcoal/80 leading-relaxed space-y-1">
+              <p>Village Bori, Salkanpur Road</p>
+              <p>Rehti, Sehore, Madhya Pradesh — 466446</p>
+            </address>
+
+            <p className="text-sm text-charcoal/70 leading-relaxed max-w-xs">
+              Eco-luxury forest retreat adjacent to Ratapani Tiger Reserve, 60 km
+              from Bhopal.
+            </p>
+
+            <div className="flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-earth-brown hover:text-blush-dusk transition-colors duration-200"
+                >
+                  <Icon className="size-5" />
+                </Link>
+              ))}
+>>>>>>> Stashed changes
             </div>
             <p className="text-primary-gray mb-6 font-primary footer-text">
               An eco-luxury retreat nestled near Ratapani Wildlife Sanctuary,

@@ -149,6 +149,7 @@ const MainNavigation = () => {
         </div>
       </div>
 
+<<<<<<< Updated upstream
       {/* Main Navbar */}
       <div className="container mx-auto px-4 py-3 flex justify-between items-center relative xl:justify-between 2xl:justify-between xl:min-w-full">
         {/* Logo */}
@@ -163,6 +164,42 @@ const MainNavigation = () => {
           <div className="flex flex-col justify-center">
             <div className="font-primary tracking-wide text-base  md:text-xl font-bold text-[rgb(110,97,70)] leading-tight">
               Madhuban Eco Retreat
+=======
+      {/* Top bar — non-sticky, scrolls out naturally */}
+      <TopBar />
+
+      {/* Main header — sticky */}
+      <header
+        role="banner"
+        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+          scrolled ? "h-16 bg-[#E0D1BC] shadow-md" : "h-20 bg-[#E0D1BC]/95"
+        }`}
+      >
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+          {/* Logo + name + tagline */}
+          <Link
+            href="/"
+            className="shrink-0 flex items-center gap-3"
+            aria-label="Madhuban Eco Retreat — Ratapani Tiger Reserve, Bhopal — home"
+          >
+            {/* Square, mark-only asset (256x256, transparent) so it drops into a
+                square box without the wordmark being squeezed. */}
+            <Image
+              src="/images/logo/madhuban-mark.webp"
+              alt="Madhuban Eco Retreat logo"
+              width={48}
+              height={48}
+              className="w-10 h-10 md:w-12 md:h-12"
+              priority
+            />
+            <div className="flex flex-col leading-tight">
+              <span className="text-base md:text-lg font-bold text-charcoal tracking-tight">
+                Madhuban Eco Retreat
+              </span>
+              <span className="hidden md:block text-[10px] md:text-xs font-normal text-earth-brown/70 tracking-wide">
+                Ratapani Tiger Reserve, Bhopal, Madhya Pradesh, India
+              </span>
+>>>>>>> Stashed changes
             </div>
 
             <p className="font-primary tracking-wider text-xs text-[rgb(110,97,70)] leading-tight">
