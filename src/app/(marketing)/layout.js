@@ -4,6 +4,8 @@ import RatingsBar from "@/components/ratings/RatingsBar";
 import CookiesPopup from "@/common-components/cookies/cookies";
 import FloatingContactButtons from "@/common-components/floating-contact/FloatingContactButtons";
 import MobileCtaBar from "@/common-components/floating-contact/MobileCtaBar";
+import SEO from "@/components/seo/Seo";
+import { organizationSchema } from "@/lib/schema/organization";
 
 // Owns the public-site chrome that used to sit in the root layout. Keeping it
 // here scopes it to marketing routes only, so the booking flow (/book) and the
@@ -17,6 +19,7 @@ import MobileCtaBar from "@/common-components/floating-contact/MobileCtaBar";
 export default function MarketingLayout({ children }) {
   return (
     <>
+      <SEO schemas={[organizationSchema()]} />
       <MainNavigation />
       {children}
       <RatingsBar />

@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/seo";
 import Cookie from "@/components/cookie/Cookie";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const schema = {
   "@context": "https://schema.org",
@@ -17,17 +18,7 @@ const schema = {
     name: "Madhuban Eco Retreat",
     url: "https://www.madhubanecoretreat.com/",
   },
-  about: {
-    "@type": "Organization",
-    name: "Madhuban Eco Retreat",
-    url: "https://www.madhubanecoretreat.com/",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Ratapani",
-      addressRegion: "Madhya Pradesh",
-      addressCountry: "IN",
-    },
-  },
+  about: ORG_REF,
   mainEntity: {
     "@type": "CreativeWork",
     name: "Cookies and Consent Policy",

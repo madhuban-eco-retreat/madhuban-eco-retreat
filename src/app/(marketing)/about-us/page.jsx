@@ -3,6 +3,7 @@
 import { buildMetadata } from "@/lib/seo";
 import AboutUs from "@/components/about/about";
 import SEO from "@/components/seo/Seo";
+import { withOrg } from "@/lib/schema/organization";
 
 const schema = {
   "@context": "https://schema.org",
@@ -49,7 +50,7 @@ const schema = {
 const AboutUsPage = () => {
   return (
     <>
-      <SEO schemas={[schema]} />
+      <SEO schemas={[withOrg(schema)]} />
       <AboutUs />
     </>
   );

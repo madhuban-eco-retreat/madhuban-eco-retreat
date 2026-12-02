@@ -325,14 +325,6 @@ const SCHEMAS = [
   },
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://www.madhubanecoretreat.com/#organization",
-    name: "Madhuban Eco Retreat",
-    url: "https://www.madhubanecoretreat.com/",
-    logo: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-tree-logo-transparent-512.png",
-  },
-  {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Ratapani Tiger Reserve safari gates",
     itemListElement: GATES.map((g, i) => ({

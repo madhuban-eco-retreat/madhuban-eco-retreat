@@ -1,6 +1,7 @@
 import "../styles/globals.css";
 import "../styles/variables.css";
 import Analytics from "@/components/analytics/Analytics";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Playfair_Display, Lato, Archivo_Narrow } from "next/font/google";
 
 // Self-hosted via next/font (downloaded at build time, served from this
@@ -61,6 +62,8 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${playfairDisplay.variable} ${lato.variable} ${archivoNarrow.variable}`}>
       <body className="antialiased">
         <Analytics />
+        {/* Real-user Core Web Vitals; switch on under Speed Insights in the Vercel project. */}
+        <SpeedInsights />
 
         {children}
       </body>

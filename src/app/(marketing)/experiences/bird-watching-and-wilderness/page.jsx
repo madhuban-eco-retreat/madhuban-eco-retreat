@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/seo";
 import BirdWatchingAndWilderness from "@/components/experiences/Bird-Watching-And-Wilderness/BirdWatchingAndWilderness";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const PageSchema = {
   "@context": "https://schema.org",
@@ -14,20 +15,7 @@ const PageSchema = {
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/birds-watch/best-wildlife-view.jpg",
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/birds-watch/bird-watching-with-guides.jpg",
   ],
-  provider: {
-    "@type": "Resort",
-    name: "Madhuban Eco Retreat",
-    telephone: "+91 9770 558 419",
-    email: "madhubanresort@somaiya.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "466446",
-      addressCountry: "IN",
-    },
-  },
+  provider: ORG_REF,
   offers: {
     "@type": "Offer",
     name: "Bird Watching Experience",

@@ -144,11 +144,7 @@ export function buildSchemaMarkup({
             url: authorSlug ? `${siteUrl}/blogs/author/${authorSlug}` : undefined,
           }
         : undefined,
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: siteUrl,
-      },
+      publisher: { "@id": `${siteUrl}/#organization` },
       articleSection: categoryName || undefined,
     },
     {
