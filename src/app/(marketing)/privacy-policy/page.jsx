@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/seo";
 import PrivacyPolicy from "@/components/privacyAndPolicy/page";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const schema = {
   "@context": "https://schema.org",
@@ -11,23 +12,7 @@ const schema = {
   description:
     "Read Madhuban Eco Retreat’s privacy policy to understand how personal information is collected, used and protected.",
   inLanguage: "en-IN",
-  publisher: {
-    "@type": "LodgingBusiness",
-    name: "Madhuban Eco Retreat",
-    url: "https://www.madhubanecoretreat.com/",
-    logo: "https://www.madhubanecoretreat.com/images/logo/logo-4.png",
-    telephone: "+91-9770558419",
-    email: "madhubanresort@somaiya.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "Sarkanpur, Road, Dongri, Near Ratapani Wildlife Sanctuary",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "466446",
-      addressCountry: "IN",
-    },
-  },
+  publisher: ORG_REF,
 };
 
 export default function PrivacyPolicyPage() {

@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/seo";
 import RecreationalFacilities from "@/components/experiences/recreational-facilities/RecreationalFacilities";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -14,20 +15,7 @@ const pageSchema = {
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/activities/Adventure_Activities_3_At_madhuban-eco-retreat.jpg",
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/activities/adventure-hurdles-madhuban-eco-retreat-bhopal.jpg",
   ],
-  provider: {
-    "@type": "Resort",
-    name: "Madhuban Eco Retreat",
-    telephone: "+91 9770 558 419",
-    email: "madhubanresort@somaiya.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "466446",
-      addressCountry: "IN",
-    },
-  },
+  provider: ORG_REF,
   offers: {
     "@type": "Offer",
     name: "Recreational Activities",

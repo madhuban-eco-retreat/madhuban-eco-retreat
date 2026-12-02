@@ -8,6 +8,7 @@ import AuthorBio from "@/components/blog/AuthorBio";
 import SEO from "@/components/seo/Seo";
 import Card from "@/common-components/card/Card";
 import { notFound } from "next/navigation";
+import { ORG_REF } from "@/lib/schema/organization";
 import {
   getBlogBySlug,
   getRelatedBlogs,
@@ -46,14 +47,7 @@ export function buildBlogSchema(blog) {
       "@type": "Person",
       name: blog?.blog_authors?.name,
     },
-    publisher: {
-      "@type": "Organization",
-      name: "Madhuban Eco Retreat",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-eco-retreat-bhopal-logo.png",
-      },
-    },
+    publisher: ORG_REF,
     datePublished: toDateOnly(blog?.published_at),
     dateModified: toDateOnly(blog?.updated_at),
     mainEntityOfPage: {

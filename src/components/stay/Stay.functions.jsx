@@ -1,3 +1,4 @@
+import { withOrg } from "@/lib/schema/organization";
 import {
   regularRate,
   formatInr,
@@ -1014,7 +1015,7 @@ export const accommodationsData = [
       },
     ],
     metadata: safariTentMetadata,
-    schemas: [safariTentFaqSchema, safariTentSchema],
+    schemas: [safariTentFaqSchema, withOrg(safariTentSchema)],
   },
   {
     id: 2,
@@ -1087,7 +1088,7 @@ export const accommodationsData = [
       },
     ],
     metadata: mudHouseMetadata,
-    schemas: [mudHouseSchema, mudHouseFaqsSchema],
+    schemas: [withOrg(mudHouseSchema), mudHouseFaqsSchema],
   },
   {
     id: 3,
@@ -1147,7 +1148,7 @@ export const accommodationsData = [
     faqs: poolSideVillaFaqs,
     whyChooseTitle: "Why Choose the Pool Side Villa?",
     metadata: poolSideMetadata,
-    schemas: [poolsideSchema, poolSideVillaFaqsMetadata],
+    schemas: [withOrg(poolsideSchema), poolSideVillaFaqsMetadata],
   },
   {
     id: 4,
@@ -1206,7 +1207,7 @@ export const accommodationsData = [
     faqs: glampingTentFaqs,
     whyChooseTitle: "Why Guests Love the Glamping Tents?",
     metadata: glampingTentMetadata,
-    schemas: [glampingTentSchema, glampingTentFaqsSchema],
+    schemas: [withOrg(glampingTentSchema), glampingTentFaqsSchema],
   },
   {
     id: 5,
@@ -1256,6 +1257,6 @@ export const accommodationsData = [
       "Access to resort amenities",
     ],
     metadata: nightCampingMetadata,
-    schemas: [nightCampingSchema, nightCampingFaqsSchema],
+    schemas: [withOrg(nightCampingSchema), nightCampingFaqsSchema],
   },
 ];

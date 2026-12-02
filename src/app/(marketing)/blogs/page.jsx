@@ -8,6 +8,7 @@ import React from "react";
 import NewBlogPage from "@/components/blog/NewBlog";
 import SEO from "@/components/seo/Seo";
 import { getAllBlogs, getAllCategories } from "@/lib/blog/queries";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const BASE_URL = "https://www.madhubanecoretreat.com";
 
@@ -19,14 +20,7 @@ const buildBlogsSchema = (blogs) => ({
   description:
     "Nature stories, eco-travel guides, wildlife insights and sustainable living tips from Madhuban Eco Retreat, Ratapani.",
   url: `${BASE_URL}/blogs`,
-  publisher: {
-    "@type": "Organization",
-    name: "Madhuban Eco Retreat",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-eco-retreat-bhopal-logo.png",
-    },
-  },
+  publisher: ORG_REF,
   mainEntity: {
     "@type": "ItemList",
     itemListElement: blogs.map((blog, idx) => ({

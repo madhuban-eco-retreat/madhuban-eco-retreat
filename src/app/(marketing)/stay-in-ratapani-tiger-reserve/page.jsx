@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { lowestRegularRate, formatInr } from "@/lib/pricing/rate-card.mjs";
 import SEO from "@/components/seo/Seo";
 import Stay from "@/components/stay/Stay";
+import { withOrg } from "@/lib/schema/organization";
 
 const staySchema = {
   "@context": "https://schema.org",
@@ -172,7 +173,7 @@ const faqSchema = {
 const StayPage = () => {
   return (
     <>
-      <SEO schemas={[staySchema, faqSchema]} />
+      <SEO schemas={[withOrg(staySchema), faqSchema]} />
       <Stay />
     </>
   );

@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { rateCardRows, cheapestRoom, priciestRooms, lowestRegularRate, highestRegularRate, apPremium, formatInr } from "@/lib/pricing/rate-card.mjs";
 import SEO from "@/components/seo/Seo";
 import Home from "./home/home";
+import { withOrg } from "@/lib/schema/organization";
 
 const HomeSchema = {
   "@context": "https://schema.org",
@@ -108,7 +109,7 @@ const HomeFaqSchema = {
 export default function main() {
   return (
     <>
-      <SEO schemas={[HomeSchema, HomeFaqSchema]} />
+      <SEO schemas={[withOrg(HomeSchema), HomeFaqSchema]} />
       <Home />
     </>
   );

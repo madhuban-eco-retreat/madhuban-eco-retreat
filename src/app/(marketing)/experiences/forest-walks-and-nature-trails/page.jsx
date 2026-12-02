@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/seo";
 import ForestWalkAndNatureTrails from "@/components/experiences/Forest-Walk-And-Nature-Trails/ForestWalkAndNatureTrails";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -10,20 +11,7 @@ const pageSchema = {
   url: "https://www.madhubanecoretreat.com/experiences/forest-walks-and-nature-trails",
   description:
     "Guided forest walks and nature trails near Bhopal at Madhuban Eco Retreat. Explore flora, herbs, butterflies and Ratapani wilderness with naturalists.",
-  provider: {
-    "@type": "Resort",
-    name: "Madhuban Eco Retreat",
-    telephone: "+91 9770 558 419",
-    email: "madhubanresort@somaiya.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "466446",
-      addressCountry: "IN",
-    },
-  },
+  provider: ORG_REF,
   offers: {
     "@type": "Offer",
     name: "Forest Walk Experience",

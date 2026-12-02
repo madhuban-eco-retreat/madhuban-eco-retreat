@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import NewBooking from "@/components/booking/NewBooking";
 import TariffSection from "@/components/tariff/TariffSection";
 import SEO from "@/components/seo/Seo";
+import { ORG_REF } from "@/lib/schema/organization";
 
 const schema = {
   "@context": "https://schema.org",
@@ -13,34 +14,7 @@ const schema = {
   description:
     "Book a resort in Ratapani, on the edge of the Tiger Reserve near Bhopal — safari tents, mud houses, pool villas and more. Check prices and availability.",
   inLanguage: "en-IN",
-  mainEntity: {
-    "@type": "LodgingBusiness",
-    name: "Madhuban Eco Retreat",
-    url: "https://www.madhubanecoretreat.com/",
-    logo: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-eco-retreat-bhopal-logo.png",
-    telephone: "+91-9770558419",
-    email: "madhubanresort@somaiya.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "Sarkanpur, Road, Dongri, Near Ratapani Wildlife Sanctuary",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "466446",
-      addressCountry: "IN",
-    },
-    amenityFeature: [
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Eco-friendly accommodations",
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Family-friendly rooms",
-      },
-      { "@type": "LocationFeatureSpecification", name: "Jungle views" },
-    ],
-  },
+  mainEntity: ORG_REF,
   potentialAction: {
     "@type": "ReserveAction",
     target: {
