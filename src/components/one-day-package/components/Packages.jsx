@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
-import { phone } from "@/utills/constants";
+import { waLink } from "@/lib/contact";
 import { motion } from "framer-motion";
 import SlideIndecator from "@/common-components/slideIndicator/SlideIndicator";
 
@@ -114,16 +114,15 @@ export const Packages = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-6  pt-4 md:pt-10 border-t border-primary-gray2">
               <div></div>
-              <button
-                title="Contact Us"
+              <a
+                href={waLink("Hi, I'd like to book a day outing at Madhuban Eco Retreat. Date: ___, guests: ___")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto cursor-pointer bg-primary-gray2 text-white px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-earth-brown-light transition-all transform hover:translate-x-1"
-                onClick={() => {
-                  window.open(`https://wa.me/${phone}`, "_blank");
-                }}
               >
                 Contact Us
                 <ArrowRight size={20} />
-              </button>
+              </a>
             </div>
           </div>
         </div>

@@ -84,6 +84,20 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ── Duplicate URLs → canonical (single hop) ────────────────────────
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      {
+        source: "/experiences/bird-watching-&-wilderness",
+        destination: "/experiences/bird-watching-and-wilderness",
+        permanent: true,
+      },
+      {
+        source: "/rooms/pool-side-room",
+        destination: "/stay-in-ratapani-tiger-reserve/pool-side-villa",
+        permanent: true,
+      },
+
       // ── Room slug renames ──────────────────────────────────────────────
       // The rooms table was re-slugged (mud-villa → mud-house-standard,
       // mud-house-2 → mud-house-premium, pool-side-room → pool-side-villa).

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { IoLocation } from "react-icons/io5";
@@ -31,6 +32,7 @@ export default function ContactPage2() {
   } = useForm();
 
   const onSubmit = async (data) => {
+    track("generate_lead", { form_id: "contact_page", page_path: window.location.pathname, offer_type: "stay" });
     // 🔥 Example: WhatsApp redirect
     const message = `
 Name: ${data.name}

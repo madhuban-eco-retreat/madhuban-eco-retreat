@@ -83,7 +83,7 @@ const MainNavigation = () => {
         <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
             <a
-              href="tel:+917895432160"
+              href={`tel:+${phone}`}
               className="flex items-center hover:text-warm-beige"
             >
               <Phone className="w-4 h-4 mr-1" />

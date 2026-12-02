@@ -1,4 +1,5 @@
 "use client";
+import { TEL_HREF, WA_URL } from "@/lib/contact";
 import { FaPhone, FaWhatsapp } from "react-icons/fa";
 
 /**
@@ -14,7 +15,7 @@ export default function FloatingContactButtons() {
   return (
     <div className="fixed right-4 md:right-6 bottom-24 md:bottom-28 z-40 flex flex-col gap-3">
       <a
-        href="tel:+919770558419"
+        href={TEL_HREF}
         aria-label="Call Madhuban Eco Retreat"
         title="Call Us"
         className="flex items-center justify-center w-14 h-14 rounded-full bg-earth-brown text-warm-beige shadow-lg hover:bg-[rgb(132,116,85)] hover:scale-105 transition-all duration-200"
@@ -22,7 +23,7 @@ export default function FloatingContactButtons() {
         <FaPhone size={20} />
       </a>
       <a
-        href="https://wa.me/919770558419"
+        href={WA_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Madhuban Eco Retreat on WhatsApp"

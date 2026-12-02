@@ -32,7 +32,7 @@ export function buildMetadata({ title, description, path, ogImage, ogImageAlt, n
         metadataBase: new URL(BASE_URL),
         title: titleOverride ? { absolute: titleOverride } : title,
         description,
-        ...(keywords?.length && { keywords }),
+        // meta keywords are ignored by search engines, so none are emitted.
         alternates: {
             canonical,
             languages: {
@@ -63,7 +63,7 @@ export function buildMetadata({ title, description, path, ogImage, ogImageAlt, n
         ...(noIndex && {
             robots: {
                 index: false,
-                follow: false,
+                follow: true,
             },
         }),
     };

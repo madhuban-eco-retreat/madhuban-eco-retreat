@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import { Modal, Fade, Box } from "@mui/material";
 import Backdrop from "@mui/material/Backdrop";
 import { useEffect, useState } from "react";
@@ -25,6 +26,7 @@ const ContactModal = () => {
   } = useForm();
 
   const onSubmit = async (data) => {
+    track("generate_lead", { form_id: "contact_modal", page_path: window.location.pathname, offer_type: "stay" });
     // 🔥 Example: WhatsApp redirect
     const message = `
     Name: ${data.name}

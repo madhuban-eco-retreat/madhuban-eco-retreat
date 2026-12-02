@@ -1,5 +1,6 @@
 "use client";
 
+import { WA_URL } from "@/lib/contact";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
@@ -179,7 +180,7 @@ export function RoomPrice({ packageName, options, unit = "per couple" }) {
     );
   }, [i]);
 
-  const wa = `https://wa.me/919770558419?text=${encodeURIComponent(
+  const wa = `${WA_URL}?text=${encodeURIComponent(
     `Hi, I'd like to book the ${packageName} in the ${pick.name}.`,
   )}`;
 

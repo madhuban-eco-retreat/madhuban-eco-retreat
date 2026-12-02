@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Image from "next/image";
 import React from "react";
 // import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -27,7 +28,7 @@ import {
   EXTRA_GUEST_RATES,
   LONG_STAY_MIN_NIGHTS,
 } from "@/lib/pricing/config.mjs";
-import { regularRate, peakRate, longStayRate, formatInr } from "@/lib/pricing/rate-card.mjs";
+import { regularRate, peakRate, longStayRate, formatInr, hasTariff } from "@/lib/pricing/rate-card.mjs";
 
 const getAccommodation = (slug) => {
   return accommodationsData.find((acc) => acc.slug === slug);
@@ -49,6 +50,15 @@ const AccommodationDetail = () => {
   const params = useParams();
   const { slug } = params;
   const accommodation = getAccommodation(slug);
+  React.useEffect(() => {
+    track("view_item", {
+      item_id: slug,
+      item_name: accommodation?.name,
+      price: hasTariff(slug) ? regularRate(slug) : undefined,
+      currency: "INR",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
   const randomImgUrl =
     accommodation?.galleryImages[
       Math.floor(Math.random() * accommodation.galleryImages.length)

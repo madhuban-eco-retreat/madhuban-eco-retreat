@@ -1,4 +1,6 @@
 "use client";
+import { track } from "@/lib/analytics";
+import { WA_URL } from "@/lib/contact";
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { formatPrice } from "@/lib/utils";
@@ -41,6 +43,7 @@ export function BookingWidget({ slug, pricePerNight, maxAdults, maxChildren, min
             adults: String(adults),
             children: String(children),
         });
+        track("check_availability", { check_in: checkIn, check_out: checkOut, guests: adults + children, accommodation: slug });
         router.push(`/book/${slug}?${params.toString()}`);
     };
     return (<div className="rounded-xl border border-border bg-card p-6 shadow-sm">
@@ -112,7 +115,7 @@ export function BookingWidget({ slug, pricePerNight, maxAdults, maxChildren, min
         </button>
       </form>
 
-      <a href={`https://wa.me/919770558419?text=${encodeURIComponent(`Hi, I'm interested in booking ${slug.replace(/-/g, " ")} at Madhuban Eco Retreat.`)}`} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center font-body text-xs text-earth-brown underline-offset-4 hover:underline">
+      <a href={`${WA_URL}?text=${encodeURIComponent(`Hi, I'm interested in booking ${slug.replace(/-/g, " ")} at Madhuban Eco Retreat.`)}`} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center font-body text-xs text-earth-brown underline-offset-4 hover:underline">
         Or chat on WhatsApp
       </a>
     </div>);

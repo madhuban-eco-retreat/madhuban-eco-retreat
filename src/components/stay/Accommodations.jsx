@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { BedDouble, Users, Leaf, Wifi, Sun, Waves, Bath, Tent, Utensils, ShieldCheck } from "lucide-react";
+import { BedDouble, Users, Leaf, Wifi, Sun, Waves, PawPrint, Tent, Utensils, ShieldCheck } from "lucide-react";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 
 const containerVariants = {
@@ -119,8 +119,8 @@ const accommodationsData = [
         text: "Infinity Pool Access",
       },
       {
-        icon: <Bath size={18} className="text-white" aria-hidden="true" />,
-        text: "Bathtub",
+        icon: <PawPrint size={18} className="text-white" aria-hidden="true" />,
+        text: "Pet Friendly",
       },
     ],
     capacity: "Sleeps 4",

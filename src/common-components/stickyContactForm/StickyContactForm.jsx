@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { phone } from "@/utills/constants";
@@ -15,6 +16,7 @@ const StickyContactForm = () => {
   } = useForm();
 
   const onSubmit = async (data) => {
+    track("generate_lead", { form_id: "sticky_contact", page_path: window.location.pathname, offer_type: "stay" });
     const message = `
 Name: ${data.name}
 Email: ${data.email}

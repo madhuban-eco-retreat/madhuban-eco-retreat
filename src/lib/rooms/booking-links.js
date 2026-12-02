@@ -1,3 +1,4 @@
+import { WA_URL } from "@/lib/contact";
 import { regularRate, formatInr } from "@/lib/pricing/rate-card.mjs";
 /**
  * Where every "Book Now" / "Book Your Stay" CTA on the site points.
@@ -31,7 +32,7 @@ export function bookUrl(slug) {
  * WhatsApp instead.
  */
 export const CAMPING_WHATSAPP_URL =
-  "https://wa.me/919770558419?text=Hi%2C%20I%20am%20interested%20in%20Camping%20at%20Madhuban%20Eco%20Retreat.%20Please%20share%20availability%20and%20details.";
+  `${WA_URL}?text=Hi%2C%20I%20am%20interested%20in%20Camping%20at%20Madhuban%20Eco%20Retreat.%20Please%20share%20availability%20and%20details.`;
 
 /**
  * Marketing stay page for a booking-engine room slug.
