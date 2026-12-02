@@ -4,8 +4,9 @@ import Image from "next/image";
  * next/image with the site's photo defaults, so every page loads images the
  * same light, calm way:
  *
- * - quality is capped at 75. The originals are large camera files; above 75
- *   the AVIF/WebP output grows fast with no visible gain on screens.
+ * - quality defaults to 80 and is capped at 90. At 75 AVIF visibly softened
+ *   fine detail (foliage, text on the aerial map), so large photos read as
+ *   blurry. Heroes and full-width photos should pass quality={90}.
  * - a brand-beige placeholder fills the image box until the photo arrives, so
  *   there are no white holes or late "pops" while scrolling. It is a data URL
  *   that next/image renders on the server, so it works before hydration.
@@ -20,9 +21,10 @@ export const BRAND_PLACEHOLDER =
   // Kept pre-encoded so the module has no Node-only APIs and works in client components.
   "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjUiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjUiIGZpbGw9IiNFOURGRDAiLz48L3N2Zz4=";
 
-const MAX_QUALITY = 75;
+const DEFAULT_QUALITY = 80;
+const MAX_QUALITY = 90;
 
 export default function SmoothImage({ quality, placeholder, alt = "", ...props }) {
-  const q = Math.min(Number(quality) || MAX_QUALITY, MAX_QUALITY);
+  const q = Math.min(Number(quality) || DEFAULT_QUALITY, MAX_QUALITY);
   return <Image {...props} alt={alt} quality={q} placeholder={placeholder ?? BRAND_PLACEHOLDER} />;
 }

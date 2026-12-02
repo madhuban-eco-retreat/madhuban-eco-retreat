@@ -244,12 +244,12 @@ const Dining = () => {
                     onClick={() => setSelectedMedia(photo)}
                   >
                     <Image
-                      width={400}
-                      height={400}
+                      width={800}
+                      height={520}
+                      sizes="(max-width: 768px) 92vw, (max-width: 1280px) 45vw, 420px"
                       src={photo.url}
                       alt={getAltFromUrl(photo.url)}
-                      objectFit="cover"
-                      quality={90}/>
+                      quality={85}/>
                     <div className="media-title">{photo.title}</div>
                   </div>
                 ))}

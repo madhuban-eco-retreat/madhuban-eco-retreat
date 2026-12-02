@@ -36,7 +36,7 @@ export default function HeroVideo({ poster, posterAlt, video, className = "", ch
 
   return (
     <div className={`absolute inset-0 ${className}`}>
-      <Image src={poster} alt={posterAlt} fill priority sizes="100vw" className="object-cover" />
+      <Image src={poster} alt={posterAlt} fill priority quality={90} sizes="100vw" className="object-cover" />
       {showVideo && (
         <video
           className="absolute inset-0 w-full h-full object-cover animate-[fadeIn_0.8s_ease-out]"

@@ -92,7 +92,7 @@ export default function ResortsNearBhopalPage() {
     <main className="bg-cream text-charcoal">
       {/* Hero */}
       <section className="relative h-[62vh] min-h-[420px] md:h-[78vh] w-full overflow-hidden">
-        <Image src={HERO} alt="Aerial view of Madhuban Eco Retreat in the forest of Ratapani Tiger Reserve near Bhopal" fill priority sizes="100vw" className="object-cover" />
+        <Image src={HERO} alt="Aerial view of Madhuban Eco Retreat in the forest of Ratapani Tiger Reserve near Bhopal" fill priority quality={90} sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#3A3123]/80 via-[#3A3123]/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-4 pb-10 md:pb-16">
           <div className="max-w-6xl mx-auto text-white">

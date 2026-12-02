@@ -467,9 +467,10 @@ const Gallery = () => {
               >
                 {item.type === "image" ? (
                   <>
-                    <Image quality={90}
-                      width={300}
-                      height={300}
+                    <Image quality={85}
+                      width={800}
+                      height={800}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 384px"
                       src={item.src}
                       alt={getAltFromUrl(item.src)}
                       className="h-80 w-full object-cover rounded-t-2xl"
