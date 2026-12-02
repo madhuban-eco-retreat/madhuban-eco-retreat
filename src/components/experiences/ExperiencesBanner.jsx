@@ -1,5 +1,5 @@
 import { getAltFromUrl } from "@/utills/helperFunctions";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 const ExperiencesBanner = () => {
   return (
@@ -20,7 +20,7 @@ const ExperiencesBanner = () => {
       {/* Content */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-white text-center px-4">
         <h1 className="text-3xl md:text-4xl font-bold font-primary mb-4">
-          Experience Life at Nature’s Rhythm
+          Experiences in Ratapani: Life at Nature’s Rhythm
         </h1>
 
         <p className="max-w-2xl text-base sm:text-lg md:text-xl">

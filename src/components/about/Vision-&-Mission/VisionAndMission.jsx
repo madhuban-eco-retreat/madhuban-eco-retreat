@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import React from "react";
 import { motion } from "framer-motion";
 import { FaAnglesRight } from "react-icons/fa6";

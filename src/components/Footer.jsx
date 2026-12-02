@@ -28,16 +28,20 @@ const socialLinks = [
   { name: "LinkedIn", href: linkedin, Icon: FaLinkedinIn },
 ];
 
+// "Plan your trip" links: descriptive anchor text pointing at the pages that
+// target commercial searches, so every page passes them a crawlable link.
 const exploreLinks = [
-  { name: "About Us", path: "/about-us" },
+  { name: "Resorts Near Bhopal", path: "/resorts-near-bhopal" },
+  { name: "Ratapani Tiger Safari", path: "/ratapani-tiger-safari" },
+  { name: "Things to Do Near Bhopal", path: "/nearby-attractions" },
   { name: "Experiences", path: "/experiences" },
-  { name: "Nearby Attractions", path: "/nearby-attractions" },
   { name: "Gallery", path: "/gallery" },
   { name: "Blogs", path: "/blogs" },
+  { name: "About Us", path: "/about-us" },
 ];
 
 const visitLinks = [
-  { name: "Accommodations", path: "/stay-in-ratapani-tiger-reserve" },
+  { name: "Stays", path: "/stay-in-ratapani-tiger-reserve" },
   { name: "Dining", path: "/dining" },
   { name: "Day Outing", path: "/day-outing" },
   { name: "Booking", path: "/booking" },
@@ -135,7 +139,7 @@ const Footer = () => {
           {/* Column 2 - Explore */}
           <div>
             <div className="footer-heading text-charcoal tracking-widest font-primary font-medium mb-4 pb-2 border-b border-charcoal/15 uppercase">
-              Explore
+              Plan Your Trip
             </div>
             <ul className="space-y-2">
               {exploreLinks.map((link) => (

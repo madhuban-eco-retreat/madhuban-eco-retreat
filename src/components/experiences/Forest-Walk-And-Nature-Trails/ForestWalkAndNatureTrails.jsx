@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
+import HeroVideo from "@/common-components/video/HeroVideo";
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -180,21 +181,13 @@ const ForestWalkAndNatureTrails = () => {
     <div className="min-h-screen bg-[#908873d8]">
       {/* Hero Section with Scroll Down Button */}
       <section className="relative h-[100vh] w-full">
-        <video
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
-          <source
-            src={
-              "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/forest-walk/nature-trails1.mp4"
-            }
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
+        {/* The 66 MB trail film is too heavy to stream as a background. The
+            still photo is the hero until a short compressed loop is uploaded. */}
+        <HeroVideo
+          poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/forest-walk/nature-visit-ratapani-madhuban-eco-retreat-bhopal-2.avif"
+          posterAlt="Guided forest walk on a nature trail in Ratapani Tiger Reserve"
+          video={null}
+        />
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <div className="text-center text-white">
             <h1 className="bannerHeading font-primary  mb-4">

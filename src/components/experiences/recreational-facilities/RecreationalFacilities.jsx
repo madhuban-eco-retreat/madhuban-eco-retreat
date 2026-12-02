@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
+import HeroVideo from "@/common-components/video/HeroVideo";
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -198,19 +199,11 @@ const RecreationalFacilities = () => {
     <div className="min-h-screen bg-[#b4a681d8]">
       {/* Hero Section */}
       <section className="relative h-[100vh] w-full">
-        <video
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
-          <source
-            src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/activities/PF.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
+        <HeroVideo
+          poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/activities/obstacle-course-madhuban-eco-retreat-bhopal.jpg"
+          posterAlt="Obstacle course and adventure activities at Madhuban Eco Retreat near Bhopal"
+          video={"https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/activities/PF.mp4"}
+        />
         <div className="absolute inset-0  bg-opacity-50 flex flex-col items-center justify-center">
           <div className="text-center text-white">
             <h1 className="font-primary bannerHeading mb-4">

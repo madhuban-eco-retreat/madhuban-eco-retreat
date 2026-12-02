@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import React from "react";
 import { color, motion } from "framer-motion";
 import { FaAnglesRight } from "react-icons/fa6";
@@ -104,7 +104,7 @@ const Story = () => {
               viewport={{ once: true }}
             >
               <div className=" rounded-xl">
-                <Image quality={90}
+                <Image quality={90} placeholder="empty"
                   src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/somaiya-group-logo.png"
                   alt={getAltFromUrl(
                     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/somaiya-group-logo.png",

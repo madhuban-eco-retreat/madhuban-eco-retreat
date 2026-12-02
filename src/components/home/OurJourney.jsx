@@ -4,7 +4,7 @@ import { facebook, instagram, phone } from "@/utills/constants";
 import { FaInstagram, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import { getAltFromUrl } from "@/utills/helperFunctions";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { useState } from "react";
 
 const containerVariants = {

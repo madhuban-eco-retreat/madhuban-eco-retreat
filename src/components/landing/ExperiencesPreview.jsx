@@ -1,5 +1,5 @@
 import { WA_URL } from "@/lib/contact";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Hourglass, MapPinned, MessageCircle, TreePine } from "lucide-react";
 import ExperiencesHeroSlider from "@/components/landing/ExperiencesHeroSlider";

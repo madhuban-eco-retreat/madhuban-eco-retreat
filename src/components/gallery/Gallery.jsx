@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import HeroVideo from "@/common-components/video/HeroVideo";
 import { Fancybox as NativeFancybox } from "@fancyapps/ui";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import styled from "styled-components";
 import "../../components/photoGallery.css";
 import { FaPlayCircle } from "react-icons/fa";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { getAltFromUrl } from "@/utills/helperFunctions";
 
 const tabs = [
@@ -384,20 +385,14 @@ const Gallery = () => {
   return (
     <div className="min-h-screen bg-warm-beige">
       <section className="relative w-full h-[85vh] overflow-hidden mb-20 ">
-        {/* Video Layer */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source
-            src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/welcome/madhuban-intro.mp4"
-            type="video/mp4"
-          />
-        </video>
+        {/* Was the ~95 MB intro film on autoplay with preload="auto". The
+            film's own preview frame is the hero now; the film itself stays
+            one tap away on the homepage. */}
+        <HeroVideo
+          poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/welcome/video-preview.avif"
+          posterAlt="Madhuban Eco Retreat in the forest of Ratapani Tiger Reserve near Bhopal"
+          video={null}
+        />
 
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-[#3A3123]/25"></div>
@@ -405,7 +400,7 @@ const Gallery = () => {
         {/* Content Layer */}
         <div className="relative z-10 flex items-center justify-center h-full text-white text-center px-4">
           <div className="max-w-7xl">
-            <h1 className="bannerHeading font-primary">Eco Gallery</h1>
+            <h1 className="bannerHeading font-primary">Madhuban Eco Retreat Photo Gallery</h1>
 
             <h2 className="bannerSubHeading">
               Discover the beauty of nature through our lens

@@ -34,7 +34,7 @@ const GalleryPage = () => {
 export default GalleryPage;
 
 export const metadata = buildMetadata({
-  title: "Madhuban Eco Gallery | Nature & Retreat Photos",
+  title: "Madhuban Eco Retreat Photos | Ratapani Resort Gallery",
   description:
     "Explore the eco gallery of Madhuban Eco Retreat-forest views, tribal culture, Bhimbetka, Saru Maru, Ginnorgarh Fort, and nature moments in Ratapani.",
   path: "/gallery",

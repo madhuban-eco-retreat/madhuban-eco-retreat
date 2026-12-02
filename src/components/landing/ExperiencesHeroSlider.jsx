@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 /**
  * Background photo slideshow for the Experiences hero: cross-fades through the

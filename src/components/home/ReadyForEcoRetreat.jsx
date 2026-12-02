@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -46,7 +46,8 @@ const ReadyForEcoRetreat = () => {
           src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/readyForEco/mud-house-madhuban-eco-retreat-bhopal.webp"
           alt="Madhuban Eco Retreat Mud House"
           fill
-          priority // Added priority since it's a large background
+          // Not priority: this section sits near the bottom of the homepage, so it
+          // lazy-loads instead of competing with the hero for bandwidth.
           className="object-cover"
           sizes="100vw"
           quality={90}

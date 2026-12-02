@@ -14,7 +14,8 @@ const sitemapUrls = [
   { url: "/gallery", priority: 0.8 },
   { url: "/contact-us", priority: 0.8 },
   { url: "/booking", priority: 0.8 },
-  { url: "/day-outing", priority: 0.8 },
+  { url: "/day-outing", priority: 0.9 },
+  { url: "/resorts-near-bhopal", priority: 0.9 },
 
   { url: "/experiences/forest-walks-and-nature-trails", priority: 0.8 },
   { url: "/experiences/bird-watching-and-wilderness", priority: 0.8 },

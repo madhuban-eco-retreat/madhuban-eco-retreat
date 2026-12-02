@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { MdOutlineDateRange } from "react-icons/md";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },

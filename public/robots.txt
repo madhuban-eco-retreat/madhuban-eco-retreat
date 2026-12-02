@@ -33,7 +33,6 @@ Disallow: /dashboard/
 Disallow: /private/
 # Allow Bing
 User-agent: bingbot
-Crawl-delay: 10
 Allow: /
 Disallow: /api/
 Disallow: /admin/
@@ -107,7 +106,6 @@ Disallow: /private/
 
 # All other bots
 User-agent: *
-Crawl-delay: 10
 Allow: /
 # Block non-public areas
 Disallow: /api/

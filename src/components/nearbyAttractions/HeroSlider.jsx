@@ -1,7 +1,7 @@
 "use client";
 
 import { getAltFromUrl } from "@/utills/helperFunctions";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { useEffect, useState } from "react";
 
 export default function HeroSlider({ heroSlides }) {
@@ -41,7 +41,7 @@ export default function HeroSlider({ heroSlides }) {
       {/* Overlay */}
       <div className="absolute inset-0 bg-[#3A3123]/25 z-10 flex flex-col items-center justify-center text-white text-center px-4">
         <div className="max-w-7xl animate-fadeInUp">
-          <h1 className="bannerHeading font-primary">Nearby Attractions</h1>
+          <h1 className="bannerHeading font-primary">Things to Do Near Bhopal &amp; Ratapani</h1>
 
           <h2 className="bannerSubHeading">
             Experience the Soul of Madhya Pradesh!!

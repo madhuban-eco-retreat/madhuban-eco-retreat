@@ -17,7 +17,7 @@ import LuxeryStay from "./LuxeryStay";
 import Map from "./Map";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import "./Booking.css";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 const ADMIN_WHATSAPP = phone;
 
