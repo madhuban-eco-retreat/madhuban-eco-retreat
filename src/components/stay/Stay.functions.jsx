@@ -342,7 +342,7 @@ const safariTentSchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",
@@ -473,7 +473,7 @@ const mudHouseSchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",
@@ -610,7 +610,7 @@ const poolsideSchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",
@@ -722,7 +722,7 @@ const glampingTentSchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",
@@ -846,7 +846,7 @@ const nightCampingSchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",

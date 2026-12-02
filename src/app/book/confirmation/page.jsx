@@ -243,7 +243,7 @@ export default async function ConfirmationPage({ searchParams }) {
             <li>• Check-in from 2:00 PM · Check-out by 11:00 AM</li>
             <li>• Payment received in full — no balance due at check-in</li>
             <li>• Directions and driving route will be shared via WhatsApp</li>
-            <li>• 60 km from Bhopal via NH-46 · GPS: 22.88°N, 77.52°E</li>
+            <li>• 60 km from Bhopal via NH-46 · Google plus code QFWR+259</li>
           </ul>
         </section>
 

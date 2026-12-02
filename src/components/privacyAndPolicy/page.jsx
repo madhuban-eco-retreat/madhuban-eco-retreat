@@ -129,8 +129,8 @@ const privacyData = {
       content: `If you have any questions about this Privacy Policy, feel free to reach out to us:`,
       address: {
         companyName: "Madhuban Eco Retreat",
-        street: "Sarkanpur, Road, Dongri, Near Ratapani Wildlife Sanctuary",
-        location: "Bhopal, Madhya Pradesh, India- 466446",
+        street: "Ratapani Tiger Reserve, Village Bori, Salkanpur Road",
+        location: "Rehti, Dongri, Budhni, Madhya Pradesh 466446, India",
         phone: `+${phone}`,
         email: gmail,
       },

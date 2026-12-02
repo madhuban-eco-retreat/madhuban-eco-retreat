@@ -144,11 +144,11 @@ function ConfirmationDoc({ booking }) {
 
         <Text style={styles.sectionLabel}>Getting Here</Text>
         <Text style={styles.policy}>
-          Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road, Rehti,
-          Sehore, Madhya Pradesh 466446
+          Ratapani Tiger Reserve, Village Bori, Salkanpur Road, Rehti, Dongri,
+          Budhni, Madhya Pradesh 466446
         </Text>
         <Text style={styles.policy}>
-          60 km from Bhopal via NH-46 · GPS: 22.88 N, 77.52 E
+          60 km from Bhopal via NH-46 · Google plus code QFWR+259
         </Text>
 
         <View style={styles.footer}>

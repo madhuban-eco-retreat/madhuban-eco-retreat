@@ -19,16 +19,16 @@ const HomeSchema = {
   address: {
     "@type": "PostalAddress",
     streetAddress:
-      "Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road, Rehti",
-    addressLocality: "Bhopal",
+      "Village Bori, Salkanpur Road, Rehti, Dongri",
+    addressLocality: "Budhni",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",
     addressCountry: "IN",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 22.88,
-    longitude: 77.52,
+    latitude: 22.79504,
+    longitude: 77.49048,
   },
   priceRange: `${formatInr(lowestRegularRate())} - ${formatInr(Math.max(...rateCardRows().map((r) => r.regular.AP)))} per night (2 guests, meals included)`,
   checkinTime: "14:00",
@@ -51,12 +51,6 @@ const HomeSchema = {
     name,
     value: "true",
   })),
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "150",
-    bestRating: "5",
-  },
   sameAs: [
     "https://www.instagram.com/madhubanecoretreat",
     "https://www.facebook.com/madhubanecoretreat",

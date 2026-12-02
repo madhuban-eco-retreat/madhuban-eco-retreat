@@ -101,8 +101,8 @@ export function bookingConfirmationGuestEmail(data) {
               <tr>
                 <td style="padding:16px 20px;">
                   <p style="margin:0 0 8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#8B8578;">Getting Here</p>
-                  <p style="margin:0 0 4px;font-size:13px;color:#2A2A2A;">Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road, Rehti, Sehore, MP — 466446</p>
-                  <p style="margin:4px 0 0;font-size:13px;color:#2A2A2A;">📍 60 km from Bhopal · GPS: 22.88°N, 77.52°E</p>
+                  <p style="margin:0 0 4px;font-size:13px;color:#2A2A2A;">Ratapani Tiger Reserve, Village Bori, Salkanpur Road, Rehti, Dongri, Budhni, Madhya Pradesh 466446</p>
+                  <p style="margin:4px 0 0;font-size:13px;color:#2A2A2A;">📍 60 km from Bhopal · Google plus code QFWR+259</p>
                 </td>
               </tr>
             </table>

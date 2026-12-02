@@ -18,7 +18,7 @@ import { phone } from "@/utills/constants";
 export const PAGE_URL = "https://www.madhubanecoretreat.com/resorts-near-bhopal";
 const R2 = "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev";
 const WHATSAPP = `https://wa.me/${phone}?text=${encodeURIComponent("Hi, I'd like to plan a stay at Madhuban Eco Retreat near Bhopal")}`;
-const MAPS = "https://www.google.com/maps/search/?api=1&query=Madhuban+Eco+Retreat+Salkanpur+Road+Bori+Rehti";
+const MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ8aTzfCu1fTkRYfqcfX7vLLg";
 
 const HERO = `${R2}/home/banner/desktop/madhuban-eco-retreat-home-page-banner-aerial-view.jpg`;
 
@@ -223,7 +223,7 @@ export default function ResortsNearBhopalPage() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
           <div>
             <h2 className="font-primary text-2xl md:text-4xl font-bold text-earth-brown">Getting here from Bhopal</h2>
-            <p className="mt-3 text-base md:text-lg leading-relaxed">Drive about an hour, around 60 km, towards Salkanpur. The retreat is at Village Bori on Salkanpur Road, Rehti, Madhya Pradesh 466446.</p>
+            <p className="mt-3 text-base md:text-lg leading-relaxed">Drive about an hour, around 60 km, towards Salkanpur. The retreat is at Village Bori on Salkanpur Road, Rehti, Dongri, Budhni, Madhya Pradesh 466446 (Google plus code QFWR+259).</p>
             <a href={MAPS} target="_blank" rel="noopener noreferrer" className={`${BTN} mt-6 border border-earth-brown text-earth-brown hover:bg-earth-brown/10`}>
               <MapPin size={18} aria-hidden="true" /> Open in Google Maps
             </a>

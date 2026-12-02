@@ -112,9 +112,9 @@ Message: ${data.message}
                 <IoLocation /> Location
               </h3>
               <p className="text-charcoal">
-                Salkanpur, Road, Dongri, Near Ratapani Wildlife Sanctuary,
+                Ratapani Tiger Reserve, Village Bori, Salkanpur Road,
                 <br />
-                Bhopal, Madhya Pradesh, India – 466446
+                Rehti, Dongri, Budhni, Madhya Pradesh 466446
               </p>
               <p className="text-sm text-earth-brown mt-1">
                 (Exact location shown on the map below)
