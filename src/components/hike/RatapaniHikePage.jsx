@@ -340,7 +340,7 @@ export default function RatapaniHikePage() {
           <div className="flex flex-col gap-5">
             <RevealOnScroll>
               <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#E0D1BC]">
-                <Image src={IMG.walkers} alt="Guided forest hike near Ratapani Tiger Reserve with the Madhuban team" fill quality={75} sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={IMG.walkers} alt="Guided forest hike near Ratapani Tiger Reserve with the Madhuban team" fill quality={85} sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3A3123]/80 to-transparent px-4 pb-3 pt-10 text-sm font-medium text-cream">Walk with a local guide, at an easy pace</p>
               </div>
             </RevealOnScroll>
@@ -374,7 +374,7 @@ export default function RatapaniHikePage() {
                         <p className="mt-2 text-[15px] leading-6 text-charcoal/80">{s.text}</p>
                       </div>
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E0D1BC] md:aspect-auto md:min-h-[260px]">
-                        <Image src={s.img} alt={s.alt} fill quality={75} sizes="(min-width:768px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <Image src={s.img} alt={s.alt} fill quality={85} sizes="(min-width:768px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       </div>
                     </article>
                   </RevealOnScroll>
@@ -390,7 +390,7 @@ export default function RatapaniHikePage() {
         <div className={`${WRAP} grid items-center gap-8 lg:grid-cols-2 lg:gap-12`}>
           <RevealOnScroll>
             <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E0D1BC]">
-              <Image src={IMG.notice} alt="Forest on the Ratapani hiking trail near Madhuban Eco Retreat" fill quality={75} sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={IMG.notice} alt="Forest on the Ratapani hiking trail near Madhuban Eco Retreat" fill quality={85} sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </RevealOnScroll>
           <div>
@@ -494,7 +494,7 @@ export default function RatapaniHikePage() {
       {/* 7. Final CTA over a photo */}
       <section className="relative isolate overflow-hidden bg-[#3A3123] py-16 text-center md:py-20" aria-labelledby="cta-title">
         <div className="absolute inset-0 -z-10" aria-hidden="true">
-          <Image src={IMG.ridge} alt="" fill quality={75} sizes="100vw" className="object-cover" />
+          <Image src={IMG.ridge} alt="" fill quality={90} sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-[#3A3123]/85" />
         </div>
         <div className={`${WRAP} max-w-[760px]`}>

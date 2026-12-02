@@ -1,46 +1,20 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import DecorativeHeading from "@/common-components/heading/DecorativeHeading.jsx";
 import Image from "@/common-components/smooth-image/SmoothImage";
+import { rateCardRows, formatInr } from "@/lib/pricing/rate-card.mjs";
 
-// The reveal animates position only, never opacity. Gating opacity on
-// whileInView means the server ships the cards at opacity:0 and nothing but
-// client JS can bring them back, so a hydration failure or slow/blocked
-// bundle leaves the section blank. BlogListWithPagination carries a note
-// about hitting exactly that. Animating `y` alone keeps the motion while the
-// markup stays legible with no JS at all.
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.2,
-      when: "beforeChildren",
-    },
-  },
+// The reveal animates position only, never opacity: gating opacity on
+// whileInView ships the cards at opacity:0 and leaves the section blank if
+// client JS fails. Animating `y` alone keeps the markup legible without JS.
+const reveal = {
+  hidden: { y: 24 },
+  visible: { y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
 
-const itemVariants = {
-  hidden: { y: 20 },
-  visible: {
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-};
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut",
-    },
-  },
-};
+/** "From ₹X / night" for 2 guests on the MAP plan, straight from the rate card. */
+const MAP_FROM = Object.fromEntries(rateCardRows().map((r) => [r.slug, r.regular.MAP]));
 
 // `slug` points each card at its detail page. Only the five slugs that exist
 // in accommodationsData are used - mud-house-premium has no marketing page yet
@@ -49,24 +23,27 @@ const accommodations = [
   {
     title: "Safari Tent",
     slug: "safari-tent",
+    focus: "50% 40%",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/accommodations/madhuban-eco-retreat-safari-tent-exterior-image-home-page-card.jpg",
-    alt: "Nature Tent",
+    alt: "Safari tent on a raised deck among the trees at Madhuban Eco Retreat, Ratapani",
     description:
       "Experience one of the most unique jungle stays near Bhopal with our eco-luxury safari tents featuring open-to-sky showers, forest views, and crafted cane interiors.",
   },
   {
     title: "Mud Houses",
     slug: "mud-house-standard",
+    focus: "50% 45%",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/accommodations/madhuban-eco-retreat-mud-house-exterior-image-home-page-card.jpg",
-    alt: "Mud Houses",
+    alt: "Two-storey mud house with a tiled roof at Madhuban Eco Retreat, Ratapani",
     description:
       "Inspired by the Gond tribes, these mud cottages offer rustic charm and sustainable comfort — making them one of the most loved eco stays in Madhya Pradesh.",
   },
   {
     title: "Pool Side Villa",
     slug: "pool-side-villa",
+    focus: "50% 60%",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/accommodations/poolside-villa-madhuban-eco-retreat-home-page-card.jpg",
     alt: "Pool Side Villa - Madhuban Eco Retreat Bhopal",
@@ -76,6 +53,7 @@ const accommodations = [
   {
     title: "Glamping Tents",
     slug: "glamping-tents",
+    focus: "50% 30%",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/accommodations/madhuban-eco-retreat-glamping-tent-exterior-image-home-page-card.jpg",
     alt: "Glamping Tents - Madhuban Eco Retreat Bhopal",
@@ -85,9 +63,10 @@ const accommodations = [
   {
     title: "Camping Tents",
     slug: "camping-tent",
+    focus: "50% 55%",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/accommodations/madhuban-camping-hammock-under-100kb.jpg",
-    alt: "Camping Tent",
+    alt: "Camping tents and a hammock under the trees at Madhuban Eco Retreat, Ratapani",
     description:
       "Ideal for adventure seekers looking for a pure nature experience, our camping tents offer a peaceful, off-grid stay under starry skies.",
   },
@@ -95,92 +74,87 @@ const accommodations = [
 
 const Accommodations = () => {
   return (
-    <section className="py-8 px-4 bg-cover bg-center bg-no-repeat bg-earth-brown">
-      <div className="max-w-6xl mx-auto">
-        {/* --- Header Section --- */}
-        <motion.div
-          className="text-center mb-6 md:mb-8"
+    <section className="bg-[#FAF7F2] py-16 md:py-24 px-5">
+      <div className="max-w-[1240px] mx-auto">
+        <motion.header
+          className="text-center max-w-2xl mx-auto mb-12 md:mb-16"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
+          viewport={{ once: true, margin: "-80px" }}
+          variants={reveal}
         >
-          <DecorativeHeading
-            as="h2"
-            text={"Our Accommodations"}
-            color={"#fff"}
-          />
-          <h3 className="text-lg md:text-2xl font-primary text-white tracking-wider">
+          <p className="font-body text-[12px] font-semibold uppercase tracking-[0.32em] text-brand-bronze">
+            Our Accommodations
+          </p>
+          <h2 className="mt-4 font-primary text-[30px] md:text-[42px] leading-[1.15] text-earth-brown">
             Eco-Luxury Stays in the Heart of Ratapani
-          </h3>
-          <p className="mt-1 max-w-2xl text-justify md:text-center mx-auto text-sm md:text-lg text-white px-4 tracking-wide font-arial-narrow">
+          </h2>
+          <span className="block mx-auto mt-5 h-px w-16 bg-brand-bronze/60" aria-hidden="true" />
+          <p className="mt-5 font-body text-base md:text-lg leading-relaxed text-charcoal/70">
             Every stay at Madhuban Eco Retreat is designed to bring you closer to the forest, without giving up comfort.
           </p>
-        </motion.div>
+        </motion.header>
 
-        {/* --- Cards Section --- */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-4"
+        <motion.ul
+          className="flex flex-wrap justify-center gap-x-6 lg:gap-x-8 gap-y-12"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
-          variants={containerVariants}
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
         >
-          {accommodations.map((item, index) => (
-            <motion.div key={index} variants={itemVariants}>
-              {/* The whole card is the link. "View details" is a styled span
-                  rather than a second <Link>, since an anchor inside an anchor
-                  is invalid and breaks keyboard navigation. */}
-              <Link
-                href={`/stay-in-ratapani-tiger-reserve/${item.slug}`}
-                aria-label={`View details for ${item.title}`}
-                className="group relative h-full overflow-hidden rounded-xl bg-warm-beige shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col isolate"
+          {accommodations.map((item) => {
+            const from = MAP_FROM[item.slug];
+            return (
+              <motion.li
+                key={item.slug}
+                variants={reveal}
+                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-22px)]"
               >
-                {/* Image - fixed height so the picture is the dominant element */}
-                <div className="relative h-48 md:h-56 w-full overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    loading="lazy"
-                    quality={90}
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-4 md:p-5 flex flex-col flex-grow">
-                  <h3 className="font-primary text-primary-gray2 text-base md:text-lg font-semibold mb-1">
+                <Link
+                  href={`/stay-in-ratapani-tiger-reserve/${item.slug}`}
+                  className="group block focus-visible:outline-none"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E9DFD0] shadow-[0_18px_40px_-24px_rgba(58,49,35,0.55)] ring-1 ring-black/5 group-focus-visible:ring-2 group-focus-visible:ring-earth-brown">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      quality={85}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px"
+                      style={{ objectPosition: item.focus }}
+                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" aria-hidden="true" />
+                    {from ? (
+                      <span className="absolute left-4 bottom-4 rounded-full bg-white/90 backdrop-blur px-3.5 py-1.5 font-body text-[12px] font-semibold tracking-wide text-earth-brown">
+                        From {formatInr(from)} / night
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3 className="mt-6 font-primary text-[24px] md:text-[26px] leading-tight text-earth-brown">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-charcoal/70 leading-relaxed line-clamp-3">
+                  <p className="mt-2.5 font-body text-[15px] leading-relaxed text-charcoal/70 line-clamp-2">
                     {item.description}
                   </p>
-                  <span className="mt-3 text-xs text-primary-gray2 underline-offset-2 group-hover:underline">
-                    View details →
+                  <span className="mt-4 inline-flex items-center gap-3 font-body text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-bronze">
+                    Explore the stay
+                    <span className="h-px w-8 bg-current transition-all duration-500 group-hover:w-14" aria-hidden="true" />
                   </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+                </Link>
+              </motion.li>
+            );
+          })}
+        </motion.ul>
 
-        {/* --- Explore Button --- */}
-        <motion.div
-          className="text-center mt-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-        >
+        <div className="mt-14 md:mt-16 text-center">
           <Link
             href="/stay-in-ratapani-tiger-reserve"
-            className="font-arial-narrow text-primary-gray2 inline-flex items-center justify-center h-10 px-6 md:h-12 md:px-8 bg-warm-beige hover:font-bold rounded-md font-medium p-text transition-all"
+            className="inline-flex items-center justify-center whitespace-nowrap h-12 px-7 md:px-9 rounded-full border border-earth-brown font-body text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.12em] md:tracking-[0.16em] text-earth-brown hover:bg-earth-brown hover:text-[#FAF7F2] transition-colors duration-300"
           >
             Explore All Accommodations
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
