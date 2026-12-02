@@ -1,10 +1,12 @@
 // src/components/MainNavigation.js
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
+import { TEL_HREF, WA_URL } from "@/lib/contact";
+import { track } from "@/lib/analytics";
 import {
   FaInstagram,
   FaFacebookF,
@@ -17,7 +19,6 @@ import {
   gmail,
   instagram,
   linkedin,
-  phone,
   youtube,
 } from "@/utills/constants";
 import { isLandingRoute } from "@/utills/landingRoutes";
@@ -82,7 +83,7 @@ const socialLinks = [
   { name: "Facebook", href: facebook, Icon: FaFacebookF },
   { name: "YouTube", href: youtube, Icon: FaYoutube },
   { name: "LinkedIn", href: linkedin, Icon: FaLinkedinIn },
-  { name: "WhatsApp", href: `https://wa.me/${phone}`, Icon: FaWhatsapp },
+  { name: "WhatsApp", href: WA_URL, Icon: FaWhatsapp },
 ];
 
 const isNavActive = (pathname, itemPath) => {
@@ -90,131 +91,138 @@ const isNavActive = (pathname, itemPath) => {
   return pathname.startsWith(itemPath);
 };
 
-const MainNavigation = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState(null);
-  const pathname = usePathname();
+const LOGO =
+  "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/Madhuban_Logo_tight_crop.svg";
 
-  useEffect(() => {
-    setIsMenuOpen(false);
-    setOpenGroup(null);
-  }, [pathname]);
+// Utility links in the slim top bar, the way lodge sites keep secondary pages
+// out of the main menu.
+const utilityLinks = [
+  { name: "Gallery", path: "/gallery" },
+  { name: "Blog", path: "/blogs" },
+  { name: "Contact Us", path: "/contact-us" },
+];
+
+/*
+ * Type scale for the header, kept deliberately quiet:
+ *  - menu items: Lato 15px, medium, warm brown, no serif (the serif is kept
+ *    for the brand name only, so the two never compete)
+ *  - brand name: Playfair, spaced capitals, as on the brand stationery
+ *  - top bar: Lato 13px
+ */
+const NAV_ITEM =
+  "relative inline-flex items-center gap-1 px-3 py-2 font-body text-[15px] font-medium tracking-[0.01em] text-[#5C5038] hover:text-earth-brown transition-colors whitespace-nowrap";
+
+const MainNavigation = () => {
+  const pathname = usePathname();
+  // The drawer remembers the page it was opened on, so navigating anywhere
+  // closes it without an effect.
+  const [openedOn, setOpenedOn] = useState(null);
+  const isMenuOpen = openedOn === pathname;
+  const setIsMenuOpen = (open) => setOpenedOn(open ? pathname : null);
+  const [openGroup, setOpenGroup] = useState(null);
 
   if (isLandingRoute(pathname)) return null;
 
+  const groupActive = (group) =>
+    isNavActive(pathname, group.path) ||
+    (group.links || []).some((l) => isNavActive(pathname, l.path));
+
   return (
     <>
-      {/* Top Info Bar - normal flow, so it scrolls away with the page. It is a
-          sibling of the sticky nav rather than its child: a sticky element is
-          confined to its parent's box, so nesting both inside one wrapper
-          would stop the nav sticking as soon as that wrapper scrolled past. */}
-      <div className="hidden lg:block bg-primary-gray2 text-white py-1 px-4">
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full flex justify-between items-center text-sm">
-          <div className="flex items-center space-x-4">
+      {/* Top bar: normal flow, so it scrolls away and the sticky bar below
+          stays compact. A sibling of the sticky header on purpose: a sticky
+          element is confined to its parent's box. */}
+      <div className="hidden lg:block bg-earth-brown text-warm-beige">
+        <div className="max-w-[1320px] mx-auto px-6 h-9 flex justify-between items-center font-body text-[13px]">
+          <div className="flex items-center gap-5">
             <a
-              href={`tel:+${phone}`}
-              className="flex items-center hover:text-warm-beige"
+              href={TEL_HREF}
+              onClick={() => track("click_call", { page_path: pathname, link_location: "header" })}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4 mr-1" />
-              <span>+{phone}</span>
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              +91 97705 58419
             </a>
-            <a
-              href={`mailto:${gmail}`}
-              aria-label="send us a message on this email"
-              className="hover:text-warm-beige"
-            >
+            <a href={`mailto:${gmail}`} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               {gmail}
             </a>
           </div>
-          <div className="flex items-center space-x-1">
-            {socialLinks.map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                title={name}
-                className="inline-flex items-center justify-center w-9 h-9 text-[#E0D1BC] hover:text-white transition-colors"
-              >
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </a>
-            ))}
+          <div className="flex items-center gap-5">
+            <nav aria-label="Secondary" className="flex items-center">
+              {utilityLinks.map((link, i) => (
+                <span key={link.path} className="flex items-center">
+                  {i > 0 && <span className="mx-3 h-3 w-px bg-warm-beige/40" aria-hidden="true" />}
+                  <Link href={link.path} className="hover:text-white transition-colors">
+                    {link.name}
+                  </Link>
+                </span>
+              ))}
+            </nav>
+            <div className="flex items-center gap-1 border-l border-warm-beige/30 pl-4">
+              {socialLinks.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="inline-flex items-center justify-center w-7 h-7 text-warm-beige/80 hover:text-white transition-colors"
+                >
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Main Navbar - stays visible while scrolling */}
-      <header className="sticky top-0 z-50 w-full bg-primary-gray shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full py-3 flex justify-between items-center relative">
-          {/* Logo */}
-          <Link href="/" className="flex min-w-0 items-center space-x-2 min-[400px]:space-x-3 z-20">
-            {/* Height is set explicitly to match the two-line text block's
-                height, with width left to follow the SVG's own aspect ratio
-                (no fixed width) — a fixed-width box was under-filling
-                vertically next to the brand name/tagline stack. */}
+      {/* Main bar */}
+      <header className="sticky top-0 z-50 w-full bg-[#EDE3D3]/95 backdrop-blur supports-[backdrop-filter]:bg-[#EDE3D3]/90 border-b border-earth-brown/10">
+        <div className="max-w-[1320px] mx-auto px-4 lg:px-6 h-[68px] md:h-[76px] flex items-center justify-between gap-6">
+          {/* Brand: tree mark + spaced wordmark, as on the stationery */}
+          <Link href="/" aria-label="Madhuban Eco Retreat, home" className="flex items-center gap-3 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/Madhuban_Logo_tight_crop.svg"
-              alt="Madhuban Eco Retreat"
-              className="object-contain h-12 min-[400px]:h-14 md:h-16 w-auto shrink-0"
-            />
-            <div className="flex min-w-0 flex-col justify-center">
-              <div className="font-primary tracking-wide text-base min-[400px]:text-xl md:text-2xl font-bold text-earth-brown leading-tight whitespace-nowrap">
-                Madhuban Eco Retreat
-              </div>
-              <p className="font-primary tracking-wider text-[10px] min-[400px]:text-xs md:text-sm text-earth-brown leading-tight whitespace-nowrap">
-                Ratapani Tiger Reserve, Bhopal
-              </p>
-            </div>
+            <img src={LOGO} alt="" className="h-11 md:h-12 w-auto" />
+            <span className="flex flex-col leading-none">
+              <span className="font-primary text-[19px] md:text-[21px] tracking-[0.2em] text-earth-brown">MADHUBAN</span>
+              <span className="mt-1.5 font-body text-[9.5px] md:text-[10px] font-bold tracking-[0.28em] text-brand-bronze">
+                ECO RETREAT · RATAPANI
+              </span>
+            </span>
           </Link>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            className="xl:hidden z-20 inline-flex items-center justify-center w-11 h-11 -mr-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <X className="w-6 h-6 text-earth-brown" />
-            ) : (
-              <Menu className="w-6 h-6 text-earth-brown" />
-            )}
-          </button>
-
-          {/* Desktop Navigation */}
-          <nav aria-label="Main" className="hidden xl:flex xl:justify-center xl:flex-1 xl:mx-2 items-center">
+          {/* Desktop menu */}
+          <nav aria-label="Main" className="hidden xl:flex flex-1 justify-center items-center">
             {navGroups.map((group) => {
-              const active =
-                isNavActive(pathname, group.path) ||
-                (group.links || []).some((l) => isNavActive(pathname, l.path));
-              const underline = `after:content-[''] after:absolute after:w-[calc(100%-1.5rem)] ${
-                active ? "after:scale-x-100" : "after:scale-x-0"
-              } after:h-[2px] after:bottom-0 after:left-3 after:bg-[rgb(120,100,60)] after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left`;
-              const base =
-                "relative inline-flex items-center gap-1 px-3 py-2 text-base font-medium font-primary text-[rgb(120,100,60)] tracking-wide whitespace-nowrap";
+              const active = groupActive(group);
+              const underline = `after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-px after:bg-earth-brown after:transition-transform after:duration-300 after:origin-left ${
+                active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
+              }`;
               if (!group.links) {
                 return (
-                  <Link key={group.name} href={group.path} className={`${base} ${underline}`}>
+                  <Link key={group.name} href={group.path} className={`${NAV_ITEM} ${underline}`}>
                     {group.name}
                   </Link>
                 );
               }
-              // Opens on hover and on keyboard focus, so it stays reachable
-              // without a pointer. The group label itself links to its hub page.
+              // Opens on hover and on keyboard focus; the label links to the hub.
               return (
                 <div key={group.name} className="relative group">
-                  <Link href={group.path} aria-haspopup="true" className={`${base} ${underline}`}>
+                  <Link href={group.path} aria-haspopup="true" className={`${NAV_ITEM} ${underline}`}>
                     {group.name}
-                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                    <ChevronDown className="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
                   </Link>
-                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200">
-                    <ul className="bg-white rounded-2xl shadow-lg py-2 w-64">
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200">
+                    <ul className="min-w-[230px] rounded-xl bg-white py-2 shadow-[0_12px_32px_rgba(58,49,35,0.14)] ring-1 ring-earth-brown/10">
                       {group.links.map((link) => (
                         <li key={link.path + link.name}>
                           <Link
                             href={link.path}
-                            className="block px-4 py-2 text-base font-medium font-primary text-earth-brown hover:bg-earth-brown/10 tracking-wide"
+                            className={`block px-5 py-2 font-body text-[14.5px] transition-colors hover:bg-[#F6F1E8] hover:text-earth-brown ${
+                              pathname === link.path ? "text-earth-brown font-bold" : "text-charcoal/85"
+                            }`}
                           >
                             {link.name}
                           </Link>
@@ -227,102 +235,107 @@ const MainNavigation = () => {
             })}
           </nav>
 
-          {/* Book Now Button - Desktop */}
-          <Link
-            href="/booking"
-            className="hidden xl:inline-flex items-center justify-center rounded-full px-7 py-3 font-primary text-base font-medium text-warm-beige bg-earth-brown hover:bg-[rgb(132,116,85)] transition-colors whitespace-nowrap"
-          >
-            Book Now
-          </Link>
-
-          {/* Mobile Menu */}
-          <div
-            className={`fixed inset-0 z-40 bg-white transform transition-[transform,visibility] duration-300 ease-in-out min-h-screen pt-20 px-6 ${
-              isMenuOpen ? "translate-x-0 visible" : "translate-x-full invisible"
-            }`}
-            aria-hidden={!isMenuOpen}
-          >
-            {/* Close Button */}
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 text-earth-brown hover:text-earth-brown"
-              aria-label="Close menu"
+          <div className="flex items-center gap-2">
+            <Link
+              href="/booking"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-earth-brown px-6 h-11 font-body text-[15px] font-bold tracking-[0.02em] text-ivory hover:bg-earth-brown-light transition-colors whitespace-nowrap"
             >
-              <X className="w-6 h-6" />
+              Book Now
+            </Link>
+            <button
+              type="button"
+              className="xl:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-earth-brown"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
+          </div>
+        </div>
 
-            <nav aria-label="Main" className="flex flex-col space-y-4 overflow-y-auto max-h-[calc(100vh-6rem)] pb-8">
-              <ul className="border-l-3 border-l-[rgb(110,97,70)]">
-                <li>
-                  <Link
-                    href="/"
-                    onClick={() => setIsMenuOpen(false)}
-                    className={`block text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 ${
-                      pathname === "/" ? "text-white bg-primary-gray2 rounded-lg" : "text-charcoal"
-                    }`}
-                  >
-                    Home
-                  </Link>
-                </li>
-                {navGroups.map((group) => (
-                  <li key={group.name}>
-                    {group.links ? (
-                      <>
-                        <button
-                          type="button"
-                          aria-expanded={openGroup === group.name}
-                          onClick={() => setOpenGroup(openGroup === group.name ? null : group.name)}
-                          className="w-[calc(100%-1rem)] flex justify-between items-center text-left text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 text-charcoal"
-                        >
-                          {group.name}
-                          <ChevronDown
-                            className={`w-5 h-5 transition-transform ${openGroup === group.name ? "rotate-180" : ""}`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                        {openGroup === group.name && (
-                          <ul className="ml-8 py-1">
-                            {group.links.map((link) => (
-                              <li key={link.path + link.name}>
-                                <Link
-                                  href={link.path}
-                                  onClick={() => setIsMenuOpen(false)}
-                                  className={`block px-4 py-2.5 text-base ${
-                                    pathname === link.path ? "text-earth-brown font-bold" : "text-charcoal"
-                                  }`}
-                                >
-                                  {link.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </>
-                    ) : (
-                      <Link
-                        href={group.path}
-                        onClick={() => setIsMenuOpen(false)}
-                        className={`block text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 ${
-                          pathname === group.path ? "text-white bg-primary-gray2 rounded-lg" : "text-charcoal"
-                        }`}
+        {/* Mobile and tablet drawer */}
+        <div
+          className={`xl:hidden fixed inset-x-0 top-[68px] md:top-[76px] bottom-0 z-40 bg-ivory transition-[opacity,transform] duration-300 ${
+            isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+          }`}
+          aria-hidden={!isMenuOpen}
+        >
+          <nav aria-label="Main" className="h-full overflow-y-auto px-6 pt-4 pb-28">
+            <ul className="divide-y divide-earth-brown/10">
+              <li>
+                <Link href="/" onClick={() => setIsMenuOpen(false)} className="block py-4 font-body text-[17px] font-medium text-charcoal">
+                  Home
+                </Link>
+              </li>
+              {navGroups.map((group) => (
+                <li key={group.name}>
+                  {group.links ? (
+                    <>
+                      <button
+                        type="button"
+                        aria-expanded={openGroup === group.name}
+                        onClick={() => setOpenGroup(openGroup === group.name ? null : group.name)}
+                        className="w-full flex justify-between items-center py-4 text-left font-body text-[17px] font-medium text-charcoal"
                       >
                         {group.name}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Book Now Button - Mobile */}
-              <Link
-                href="/booking"
-                onClick={() => setIsMenuOpen(false)}
-                className="mt-6 w-full py-3 text-center rounded-full font-semibold  text-warm-beige bg-earth-brown hover:bg-[rgb(132,116,85)] transition"
-              >
-                Book Now
-              </Link>
-            </nav>
-          </div>
+                        <ChevronDown
+                          className={`w-5 h-5 text-earth-brown transition-transform ${openGroup === group.name ? "rotate-180" : ""}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {openGroup === group.name && (
+                        <ul className="pb-3 pl-3 border-l border-earth-brown/20 ml-1">
+                          {group.links.map((link) => (
+                            <li key={link.path + link.name}>
+                              <Link
+                                href={link.path}
+                                onClick={() => setIsMenuOpen(false)}
+                                className={`block py-2.5 font-body text-[15.5px] ${
+                                  pathname === link.path ? "text-earth-brown font-bold" : "text-charcoal/80"
+                                }`}
+                              >
+                                {link.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={group.path}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block py-4 font-body text-[17px] font-medium text-charcoal"
+                    >
+                      {group.name}
+                    </Link>
+                  )}
+                </li>
+              ))}
+              {utilityLinks.map((link) => (
+                <li key={link.path}>
+                  <Link href={link.path} onClick={() => setIsMenuOpen(false)} className="block py-4 font-body text-[17px] font-medium text-charcoal">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/booking"
+              onClick={() => setIsMenuOpen(false)}
+              className="mt-6 flex h-12 items-center justify-center rounded-full bg-earth-brown font-body text-[16px] font-bold text-ivory"
+            >
+              Book Now
+            </Link>
+            <div className="mt-6 flex justify-center gap-2">
+              {socialLinks.map(({ name, href, Icon }) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="inline-flex w-11 h-11 items-center justify-center rounded-full border border-earth-brown/20 text-earth-brown">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
       </header>
     </>

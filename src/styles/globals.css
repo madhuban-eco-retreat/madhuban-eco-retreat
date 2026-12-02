@@ -40,13 +40,22 @@ body {
   overflow-x: clip;
 }
 
+/* next/font self-hosts Lato and Playfair under generated family names and
+   exposes them only through the --font-* variables. The plain 'Lato' and
+   'Playfair Display' names used here before matched nothing on most devices,
+   so body copy fell back to the system sans (Arial/Roboto). */
 body {
-  font-family: 'Lato', sans-serif;
+  font-family: var(--font-lato), "Lato", system-ui, sans-serif;
   color: var(--color-charcoal);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
 
 .font-serif {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair-display), "Playfair Display", Georgia, serif;
 }
 
 /* Custom container padding, migrated from tailwind.config.js's
@@ -755,4 +764,25 @@ body {
 @keyframes chipIn {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── Premium type polish ─────────────────────────────────────────────────
+   Unlayered on purpose so it settles the weight of every Playfair heading,
+   whatever utility a component set. Playfair at 700 reads heavy and crowded
+   at large sizes; 500 with slightly tighter tracking is calmer and closer
+   to the brand stationery's light serif. Body copy stays Lato. */
+.font-primary,
+.bannerHeading,
+h1.font-primary,
+h2.font-primary,
+h3.font-primary {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
