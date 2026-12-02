@@ -8,7 +8,7 @@ import {
   TreePine,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
-import { phone } from "@/utills/constants";
+import { waLink, TEL_HREF } from "@/lib/contact";
 import Link from "next/link";
 
 export const BookingCTA = () => {
@@ -39,19 +39,19 @@ export const BookingCTA = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-6 md:mb-8">
-            <button
-              onClick={() => {
-                window.open(`https://wa.me/${phone}`, "_blank");
-              }}
-              className="cursor-pointer w-full sm:w-auto bg-[#25D366] text-white px-10 py-5 rounded-2xl font-bold text-sm md:text-lg hover:bg-[#1da851] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3 "
+            <a
+              href={waLink("Hi, I'd like to book a day outing at Madhuban Eco Retreat. Date: ___, guests: ___")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto bg-[#25D366] text-white px-10 py-5 rounded-2xl font-bold text-sm md:text-lg hover:bg-[#1da851] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3 "
             >
               <div>
                 <FaWhatsapp size={22} aria-label="whatsapp" />
               </div>
               Contact us to book your Day Outing Package
-            </button>
+            </a>
             <Link
-              href={`tel:+${phone}`}
+              href={TEL_HREF}
               className=" cursor-pointer w-full sm:w-auto bg-white/5 border border-white/10 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-3"
             >
               <Phone size={22} aria-label="phone" />

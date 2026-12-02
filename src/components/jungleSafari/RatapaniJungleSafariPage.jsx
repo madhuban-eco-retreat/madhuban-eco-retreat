@@ -1,3 +1,4 @@
+import { TEL_HREF, WA_URL } from "@/lib/contact";
 import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import {
@@ -37,7 +38,7 @@ const R2 = "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/";
 const EXP = `${R2}experiences/New%20Experiences%20page/`;
 const DAY = `${EXP}a%20day%20at%20madhuban/`;
 const ACC = `${R2}home/accommodations/`;
-const WA = (t) => `https://wa.me/919770558419?text=${encodeURIComponent(t)}`;
+const WA = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`;
 const WHATSAPP = WA("Hi, I'd like to book a Ratapani jungle safari package.");
 
 const IMG = {
@@ -741,7 +742,7 @@ export default function RatapaniJungleSafariPage() {
           <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link href="/booking" className={BTN_LIGHT}>Book now</Link>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}><MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp</a>
-            <a href="tel:+919770558419" className={BTN_GHOST}><Phone size={16} aria-hidden="true" /> Call 09770558419</a>
+            <a href={TEL_HREF} className={BTN_GHOST}><Phone size={16} aria-hidden="true" /> Call 09770558419</a>
           </div>
           <p className="mt-6 text-sm text-warm-beige/80">
             More to do here: <Link href="/experiences/ratapani-hike-experience" className="underline">Ratapani hike experience</Link> · <Link href="/experiences" className="underline">all experiences</Link> · <Link href="/nearby-attractions" className="underline">nearby attractions</Link> · <Link href="/stay-in-ratapani-tiger-reserve" className="underline">our rooms</Link>

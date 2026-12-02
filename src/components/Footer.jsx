@@ -34,17 +34,16 @@ const exploreLinks = [
   { name: "Resorts Near Bhopal", path: "/resorts-near-bhopal" },
   { name: "Ratapani Tiger Safari", path: "/ratapani-tiger-safari" },
   { name: "Things to Do Near Bhopal", path: "/nearby-attractions" },
-  { name: "Experiences in Ratapani", path: "/experiences" },
+  { name: "Experiences", path: "/experiences" },
   { name: "Gallery", path: "/gallery" },
   { name: "Blogs", path: "/blogs" },
   { name: "About Us", path: "/about-us" },
 ];
 
 const visitLinks = [
-  { name: "Stays in Ratapani", path: "/stay-in-ratapani-tiger-reserve" },
-  { name: "Pool Side Villa", path: "/stay-in-ratapani-tiger-reserve/pool-side-villa" },
+  { name: "Stays", path: "/stay-in-ratapani-tiger-reserve" },
   { name: "Dining", path: "/dining" },
-  { name: "Day Outing Near Bhopal", path: "/day-outing" },
+  { name: "Day Outing", path: "/day-outing" },
   { name: "Booking", path: "/booking" },
   { name: "Contact Us", path: "/contact-us" },
 ];

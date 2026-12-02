@@ -21,6 +21,22 @@ const PUBLIC_ADMIN_PATHS = [
   "/admin/auth",
 ];
 
+/**
+ * Leftover theme/demo URLs that still draw crawler and stray traffic. They
+ * answer 410 Gone (not 404) so search engines drop them for good. Next's
+ * redirects() cannot return 410, so it is done here.
+ */
+const GONE_PATHS = new Set([
+  "/home-3",
+  "/home-4",
+  "/sliders",
+  "/luxury-resort-at-private-island",
+  "/trainers-category/dance",
+  "/events-category/music",
+  "/events-category/nature",
+  "/faq_category/data-handling",
+]);
+
 function isProtectedAdminPath(pathname) {
   if (!pathname.startsWith("/admin")) return false;
   return !PUBLIC_ADMIN_PATHS.some(
@@ -73,6 +89,12 @@ async function refreshAdminWindow(request, response) {
 // only pass-through requests pay for the auth refresh.
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
+  if (GONE_PATHS.has(pathname.replace(/\/$/, ""))) {
+    return new NextResponse("Gone", {
+      status: 410,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
   if (pathname.includes("hotel")) {
     return NextResponse.redirect(new URL("/", request.url));
   }

@@ -3,7 +3,6 @@
 import Image from "@/common-components/smooth-image/SmoothImage";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 import { motion } from "framer-motion";
-import { getAltFromUrl } from "@/utills/helperFunctions";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -71,7 +70,7 @@ const GuestsSection = () => {
           <DecorativeHeading text={"Loved by Guests Across India"} />
 
           <div className="p-text-black p-text text-sm md:text-xl">
-            Recognized as one of the best resorts near Ratapani...
+            Recognized as one of the best resorts near Ratapani, Madhuban Eco Retreat has hosted guests from across India.
           </div>
         </motion.div>
 
@@ -92,7 +91,7 @@ const GuestsSection = () => {
             >
               <Image
                 src={celeb.img}
-                alt={getAltFromUrl(celeb.img)}
+                alt={`${celeb.name.trim()} at Madhuban Eco Retreat`}
                 fill
                 // OPTIMIZATION: Tell Next.js these are smaller thumbnails
                 sizes="(max-width: 768px) 100vw, 33vw"

@@ -1,3 +1,4 @@
+import { WA_URL } from "@/lib/contact";
 import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import {
@@ -40,7 +41,7 @@ const R2 = "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/";
 const EXP = `${R2}experiences/New%20Experiences%20page/`;
 const DAY = `${EXP}a%20day%20at%20madhuban/`;
 const ACC = `${R2}home/accommodations/`;
-const WHATSAPP = "https://wa.me/919770558419?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20Ratapani%20tiger%20safari%20stay";
+const WHATSAPP = `${WA_URL}?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20Ratapani%20tiger%20safari%20stay`;
 
 const IMG = {
   tiger: `${EXP}Hero%20imgs/experiences%20page%20hero%20img%201.png`,

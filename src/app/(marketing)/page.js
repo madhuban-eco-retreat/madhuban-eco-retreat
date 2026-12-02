@@ -59,7 +59,7 @@ const HomeSchema = {
   sameAs: [
     "https://www.instagram.com/madhubanecoretreat",
     "https://www.facebook.com/madhubanecoretreat",
-    "https://wa.me/919770558419",
+    "https://wa.me/919770558419", // keep in sync with src/lib/contact.js
   ],
 };
 

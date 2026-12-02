@@ -101,7 +101,7 @@ export default ExperiencesPage;
 export const metadata = buildMetadata({
   title: "Things to Do in Ratapani | Safari, Hikes & Birding",
   description:
-    "Things to do in Ratapani Tiger Reserve with Madhuban Eco Retreat near Bhopal: jungle safari, the Ratapani hike, bird watching, forest walks and outdoor activities.",
+    "Jungle safari, the 12 km Ratapani hike, bird watching and forest trails, all from Madhuban Eco Retreat, 1 hr from Bhopal. Book direct for the best rates.",
   path: "/experiences",
   ogImage: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-og-social-1200x630.jpg",
   keywords: [

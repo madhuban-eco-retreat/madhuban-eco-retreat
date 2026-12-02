@@ -1,4 +1,5 @@
 "use client";
+import { WA_URL } from "@/lib/contact";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
@@ -200,7 +201,7 @@ export function PaymentClient({ bookingId, bookingIds, roomSlug, totalAmountRupe
           </ul>
 
           <div className="mt-4 border-t border-border pt-4">
-            <a href={`https://wa.me/919770558419?text=${encodeURIComponent(`Hi, I have a booking at Madhuban Eco Retreat (ref: ${bookingRef}). Need help with payment.`)}`} target="_blank" rel="noopener noreferrer" className="block text-center font-body text-xs text-earth-brown underline-offset-4 hover:underline">
+            <a href={`${WA_URL}?text=${encodeURIComponent(`Hi, I have a booking at Madhuban Eco Retreat (ref: ${bookingRef}). Need help with payment.`)}`} target="_blank" rel="noopener noreferrer" className="block text-center font-body text-xs text-earth-brown underline-offset-4 hover:underline">
               Need help? WhatsApp us
             </a>
           </div>

@@ -1,5 +1,4 @@
 import React from "react";
-import ClickToPlayVideo from "@/common-components/video/ClickToPlayVideo";
 import { ShieldCheck, Leaf } from "lucide-react";
 
 export const Experience = () => {
@@ -57,14 +56,16 @@ export const Experience = () => {
         </div>
 
         <div className="relative order-1 md:order-2 rounded-md overflow-hidden aspect-[9/16] max-w-[420px] mx-auto lg:ml-auto group border border-white/5 shadow-2xl">
-          {/* ~96 MB film: loads only on tap instead of autoplaying. */}
-          <ClickToPlayVideo
+          <video
+            id="about-video"
             src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/day-outing-madhuban.mp4"
-            poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/package/pool-side-image-madhuban-eco-retreat-bhopal.avif"
-            posterAlt="Day outing at Madhuban Eco Retreat near Bhopal: pool and forest"
-            label="Play the day outing video"
-            sizes="(max-width: 768px) 100vw, 420px"
-            className="rounded-lg shadow-xl w-full h-full md:h-[70vh] aspect-[9/16]"
+            className="rounded-lg shadow-xl w-full md:h-[70vh] object-cover aspect-[9/16]"
+            poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/madhuban-eco-retreat-forest-view-hero-section-1.avif"
+            preload="none"
+            loop
+            muted
+            playsInline
+            controls
           />
         </div>
       </div>

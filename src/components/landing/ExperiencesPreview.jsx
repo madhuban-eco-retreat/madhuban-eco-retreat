@@ -1,3 +1,4 @@
+import { WA_URL } from "@/lib/contact";
 import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Hourglass, MapPinned, MessageCircle, TreePine } from "lucide-react";
@@ -34,7 +35,7 @@ import { CountUp } from "@/components/safari/SafariClient";
  */
 
 const PHOTOS = "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/New%20Experiences%20page/";
-const WHATSAPP_URL = "https://wa.me/919770558419";
+const WHATSAPP_URL = WA_URL;
 
 // Hero slideshow, in the order they appear.
 const HERO_IMAGES = [

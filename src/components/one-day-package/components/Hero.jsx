@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { phone } from "@/utills/constants";
+import { waLink } from "@/lib/contact";
 
 export const Hero = () => {
   return (
@@ -27,15 +27,15 @@ export const Hero = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <button
-            title=" Book Your Day Outing"
-            onClick={() => {
-              window.open(`https://wa.me/${phone}`, "_blank");
-            }}
-            className=" sm:w-auto bg-primary-gray2 text-white px-8 py-4 rounded-full font-bold text-sm md:text-lg hover:bg-(--primary-gray2) cursor-pointer transition-all transform hover:scale-105 active:scale-95 "
+          <a
+            href={waLink("Hi, I'd like to book a day outing at Madhuban Eco Retreat. Date: ___, guests: ___")}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-link-location="cta"
+            className=" sm:w-auto bg-primary-gray2 text-white px-8 py-4 rounded-full font-bold text-sm md:text-lg hover:bg-(--primary-gray2) inline-block text-center transition-all transform hover:scale-105 active:scale-95 "
           >
             Book Your Day Outing
-          </button>
+          </a>
         </div>
       </div>
     </section>

@@ -33,6 +33,13 @@
   --color-gray-secondary: #D1C8C1;
 }
 
+/* Never let an off-canvas element widen the page on phones. `clip` (unlike
+   `hidden`) does not create a scroll container, so sticky headers still work. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Lato', sans-serif;
   color: var(--color-charcoal);

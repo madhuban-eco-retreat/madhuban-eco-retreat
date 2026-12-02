@@ -1,3 +1,4 @@
+import { TEL_HREF } from "@/lib/contact";
 import Link from "next/link";
 import { Container } from "@/components/ui/booking-container";
 /**
@@ -35,7 +36,7 @@ export function DataUnavailable({ title = "Temporarily Unavailable", message = "
 
           <p className="mt-6 font-body text-sm text-charcoal/60">
             To book or enquire right away, call{" "}
-            <a href="tel:+919770558419" className="underline underline-offset-2 hover:text-earth-brown">
+            <a href={TEL_HREF} className="underline underline-offset-2 hover:text-earth-brown">
               +91 97705 58419
             </a>
             .

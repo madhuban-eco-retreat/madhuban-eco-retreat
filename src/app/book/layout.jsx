@@ -1,3 +1,4 @@
+import { TEL_HREF, WA_URL } from "@/lib/contact";
 import Link from "next/link";
 import Image from "next/image";
 import { ALL_ROOMS_URL } from "@/lib/rooms/booking-links";
@@ -33,11 +34,11 @@ export default function BookingLayout({ children, }) {
       <footer className="border-t border-border py-6 text-center font-body text-xs text-muted-foreground">
         <p>
           Need help?{" "}
-          <a href="tel:+919770558419" className="text-earth-brown underline-offset-4 hover:underline">
+          <a href={TEL_HREF} className="text-earth-brown underline-offset-4 hover:underline">
             +91 9770558419
           </a>{" "}
           ·{" "}
-          <a href={`https://wa.me/919770558419?text=${encodeURIComponent("Hi, I need help with my booking at Madhuban Eco Retreat.")}`} target="_blank" rel="noopener noreferrer" className="text-earth-brown underline-offset-4 hover:underline">
+          <a href={`${WA_URL}?text=${encodeURIComponent("Hi, I need help with my booking at Madhuban Eco Retreat.")}`} target="_blank" rel="noopener noreferrer" className="text-earth-brown underline-offset-4 hover:underline">
             WhatsApp
           </a>
         </p>

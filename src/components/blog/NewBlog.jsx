@@ -1,3 +1,4 @@
+import { WA_URL } from "@/lib/contact";
 import React from "react";
 import Link from "next/link";
 import { FaLeaf } from "react-icons/fa";
@@ -160,7 +161,7 @@ const NewBlogPage = ({
               Book Your Stay
             </Link>
             <a
-              href="https://wa.me/919770558419"
+              href={WA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full px-7 py-3 font-primary text-base font-medium text-earth-brown border border-earth-brown hover:bg-earth-brown/10 transition-colors"

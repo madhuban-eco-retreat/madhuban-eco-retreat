@@ -1,3 +1,4 @@
+import { TEL_HREF, WA_URL } from "@/lib/contact";
 import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import {
@@ -38,7 +39,7 @@ import { PAGE_URL, PRICE, UPDATED_ISO, UPDATED_LABEL } from "@/components/hike/h
 
 const SITE = "https://www.madhubanecoretreat.com";
 const R2 = "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/";
-const WA = (t) => `https://wa.me/919770558419?text=${encodeURIComponent(t)}`;
+const WA = (t) => `${WA_URL}?text=${encodeURIComponent(t)}`;
 const WHATSAPP = WA("Hi, I'd like to book the Ratapani Hike Experience.");
 const enc = (p) => `${R2}${encodeURI(p)}`;
 
@@ -504,7 +505,7 @@ export default function RatapaniHikePage() {
             <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_LIGHT}>Book now</a>
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
-              <a href="tel:+919770558419" className={BTN_GHOST}><Phone size={16} aria-hidden="true" /> Call 09770558419</a>
+              <a href={TEL_HREF} className={BTN_GHOST}><Phone size={16} aria-hidden="true" /> Call 09770558419</a>
             </div>
             <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-warm-beige/85">
               <Link href="/experiences/ratapani-jungle-safari" className="underline-offset-4 hover:underline">Ratapani jungle safari packages</Link>

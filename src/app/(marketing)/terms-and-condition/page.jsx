@@ -45,6 +45,7 @@ export default function TermsAndConditionPage() {
 }
 
 export const metadata = buildMetadata({
+  noIndex: true,
   title: "Terms & Conditions | Madhuban Eco Retreat Ratapani Bhopal",
   description:
     "Read the Terms & Conditions for Madhuban Eco Retreat covering reservations, safety, activities, cancellations, liability, and guest responsibilities.",

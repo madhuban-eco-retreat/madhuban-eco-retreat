@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import RatingsBar from "@/components/ratings/RatingsBar";
 import CookiesPopup from "@/common-components/cookies/cookies";
 import FloatingContactButtons from "@/common-components/floating-contact/FloatingContactButtons";
+import MobileCtaBar from "@/common-components/floating-contact/MobileCtaBar";
 
 // Owns the public-site chrome that used to sit in the root layout. Keeping it
 // here scopes it to marketing routes only, so the booking flow (/book) and the
@@ -20,8 +21,11 @@ export default function MarketingLayout({ children }) {
       {children}
       <RatingsBar />
       <Footer />
+      {/* Room for the fixed mobile CTA bar so it never covers the footer. */}
+      <div className="h-14 md:hidden" aria-hidden="true" />
       <CookiesPopup />
       <FloatingContactButtons />
+      <MobileCtaBar />
     </>
   );
 }
