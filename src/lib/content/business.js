@@ -13,19 +13,26 @@ export const BUSINESS = {
     phone: '+919770558419',
     email: 'madhubanresort@somaiya.com',
     whatsapp: '+919770558419',
+    /**
+     * Matches the official Google Business Profile listing exactly (owner
+     * confirmed, Dec 2026): "Ratapani Tiger Reserve, Village Bori QFWR+259
+     * Salkanpur Road, Rehti, Dongri, Budhni, Madhya Pradesh 466446".
+     */
     address: {
-        streetAddress: 'Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road',
-        locality: 'Rehti',
+        streetAddress: 'Village Bori, Salkanpur Road, Rehti, Dongri',
+        locality: 'Budhni',
         district: 'Sehore',
         region: 'Madhya Pradesh',
         postalCode: '466446',
         country: 'IN',
+        plusCode: '7JJVQFWR+259',
         /** Full single-line address for display use. */
-        full: 'Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road, Rehti, Sehore, Madhya Pradesh — 466446',
+        full: 'Ratapani Tiger Reserve, Village Bori, Salkanpur Road, Rehti, Dongri, Budhni, Madhya Pradesh 466446',
     },
+    /** Centre of the Google plus code QFWR+259. */
     geo: {
-        latitude: 22.88,
-        longitude: 77.52,
+        latitude: 22.79504,
+        longitude: 77.49048,
     },
     /** schema.org sameAs — verified social profiles. CLAUDE.md §7.3 lists 10; 9 are documented. */
     sameAs: [

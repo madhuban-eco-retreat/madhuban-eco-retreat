@@ -63,7 +63,7 @@ export function AdminAuthShell({ title, subtitle, children, footer }) {
             Est. 2023
           </p>
           <p className="text-[var(--color-ivory)]/60 font-body text-xs tracking-widest uppercase">
-            Coordinates: 22.88°&nbsp;N, 77.52°&nbsp;E
+            Coordinates: 22.80°&nbsp;N, 77.49°&nbsp;E
           </p>
         </div>
       </div>

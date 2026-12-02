@@ -17,7 +17,7 @@ const staySchema = {
   email: "madhubanresort@somaiya.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
+    streetAddress: "Village Bori, Salkanpur Road, Rehti, Dongri",
     addressLocality: "Bhopal",
     addressRegion: "Madhya Pradesh",
     postalCode: "466446",

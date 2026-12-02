@@ -1,5 +1,6 @@
 // src/components/Footer.js
 "use client";
+import { BUSINESS } from "@/lib/content/business";
 import React from "react";
 import { MapPin, Phone, Mail, ChevronRight } from "lucide-react";
 import {
@@ -80,8 +81,7 @@ const Footer = () => {
             <div className="mt-4 flex items-start text-sm text-charcoal/70 font-primary tracking-wide">
               <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
               <address className="not-italic leading-relaxed">
-                Ratapani Tiger Reserve, Salkanpur Road, Bori, Rehti, Madhya
-                Pradesh — 466446
+                {BUSINESS.address.full}
               </address>
             </div>
 

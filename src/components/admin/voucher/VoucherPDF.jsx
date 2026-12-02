@@ -125,9 +125,9 @@ export function VoucherPDF({ data }) {
         <View style={s.section}>
           <Text style={s.sectionTitle}>Location</Text>
           <Text style={{ fontSize: 9, color: "#2A2A2A", lineHeight: 1.6 }}>
-            Near Ratapani Wildlife Sanctuary, Village Bori, Salkanpur Road{"\n"}
-            Rehti, Sehore, Madhya Pradesh — 466446{"\n"}
-            GPS: 22.88°N, 77.52°E · 60 km from Bhopal
+            Ratapani Tiger Reserve, Village Bori, Salkanpur Road{"\n"}
+            Rehti, Dongri, Budhni, Madhya Pradesh 466446{"\n"}
+            Google plus code: QFWR+259 · 60 km from Bhopal
           </Text>
         </View>
 

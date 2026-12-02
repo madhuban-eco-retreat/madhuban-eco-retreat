@@ -1,4 +1,6 @@
 ﻿export const dynamic = "force-static";
+import { POSTAL_ADDRESS } from "@/lib/schema/organization";
+import { BUSINESS } from "@/lib/content/business";
 import { buildMetadata } from "@/lib/seo";
 import Dining from "@/components/dining/Dining";
 import SEO from "@/components/seo/Seo";
@@ -21,15 +23,9 @@ const diningSchema = {
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/dining/dinning-area-image-4-madhuban-eco-retreat.webp",
     "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/dining/dinning-area-image-5-madhuban-eco-retreat.avif",
   ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Village Bori, Salkanpur Road, Rehti, Sehore",
-    addressLocality: "Bhopal",
-    addressRegion: "Madhya Pradesh",
-    postalCode: "466446",
-    addressCountry: "IN",
-  },
-  telephone: "+91 9770 558 419",
+  address: POSTAL_ADDRESS,
+  geo: { "@type": "GeoCoordinates", latitude: BUSINESS.geo.latitude, longitude: BUSINESS.geo.longitude },
+  telephone: BUSINESS.phone,
   email: "madhubanresort@somaiya.com",
   founder: "Somaiya Group",
   menu: "https://www.madhubanecoretreat.com/dining",

@@ -1,40 +1,32 @@
-"use client";
-import { useEffect } from "react";
+import TripAdvisorBadge from "./TripAdvisorBadge";
+import { getGoogleRating, GOOGLE_MAPS_URL } from "@/lib/reviews/google";
 
-// TODO(owner): this listing is filed under "Dongri, Sehore District" and may not
-// match the property address (Salkanpur Road, Bori, Rehti). Confirm the right
-// TripAdvisor listing and replace this URL and the widget below.
-const TRIPADVISOR_URL =
-  "https://www.tripadvisor.co.uk/Hotel_Review-g19862956-d19859032-Reviews-Madhuban_Eco_Retreat-Dongri_Sehore_District_Madhya_Pradesh.html";
-const GOOGLE_MAPS_URL =
-  "https://www.google.com/maps/place/?q=place_id:ChIJ8aTzfCu1fTkRYfqcfX7vLLg";
-const TRIPADVISOR_WIDGET_SRC =
-  "https://www.jscache.com/wejs?wtype=cdsratingsonlynarrow&uniq=351&locationId=19859032&lang=en_UK&border=true&display_version=2";
+// Shown until GOOGLE_PLACES_API_KEY is set in Vercel, or if Google can't be reached.
+const FALLBACK = { rating: 4.5, count: null, url: GOOGLE_MAPS_URL };
 
-export default function RatingsBar() {
-  // Injected from an effect rather than rendered as markup: the widget script
-  // resolves its container the moment it executes, so it has to run after
-  // #TA_cdsratingsonlynarrow351 is in the DOM. Guarded against double-injection,
-  // and removed on unmount so a later mount re-runs it against the fresh
-  // container instead of finding a stale tag and skipping.
-  useEffect(() => {
-    if (document.querySelector(`script[src="${TRIPADVISOR_WIDGET_SRC}"]`)) {
-      return;
-    }
+const STAR = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
 
-    const script = document.createElement("script");
-    script.src = TRIPADVISOR_WIDGET_SRC;
-    script.async = true;
-    script.setAttribute("data-loadtrk", "");
-    document.body.appendChild(script);
+/** Five stars filled to the rating: 4.6 fills the fifth star 60%. */
+function Stars({ value }) {
+  return (
+    <div className="flex items-center gap-1" role="img" aria-label={`Rated ${value.toFixed(1)} out of 5`}>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const fill = Math.max(0, Math.min(1, value - i)) * 100;
+        return (
+          <span key={i} className="relative inline-block w-5 h-5" aria-hidden="true">
+            <svg className="absolute inset-0 w-5 h-5 text-[#E3D9C6]" fill="currentColor" viewBox="0 0 20 20"><path d={STAR} /></svg>
+            <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill}%` }}>
+              <svg className="w-5 h-5 text-[#FBBC04]" fill="currentColor" viewBox="0 0 20 20"><path d={STAR} /></svg>
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
-    return () => {
-      const existing = document.querySelector(
-        `script[src="${TRIPADVISOR_WIDGET_SRC}"]`,
-      );
-      if (existing) existing.remove();
-    };
-  }, []);
+export default async function RatingsBar() {
+  const { rating, count, url } = (await getGoogleRating()) || FALLBACK;
 
   return (
     <section className="bg-[#FAF7F2] border-t border-[#C8B99A] py-8 px-4">
@@ -45,38 +37,7 @@ export default function RatingsBar() {
         </h2>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
-          {/* TripAdvisor.
-              The widget script rewrites #TA_cdsratingsonlynarrow351 in place
-              once it runs, swapping this lockup for the live rating and review
-              count. The lockup below is only what shows until then. */}
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-xs text-charcoal/50 uppercase tracking-wider mb-1">
-              TripAdvisor
-            </p>
-            <div
-              id="TA_cdsratingsonlynarrow351"
-              className="TA_cdsratingsonlynarrow"
-            >
-              <ul id="KKpRG73CbUYj" className="TA_links 4xo0Wl">
-                <li id="xd36h8rA4" className="NnLYwGogV4b">
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={TRIPADVISOR_URL}
-                    className="inline-flex items-center justify-center min-h-11"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="https://www.tripadvisor.co.uk/img/cdsi/img2/branding/v2/Tripadvisor_lockup_horizontal_secondary_registered-18034-2.svg"
-                      alt="TripAdvisor"
-                      width={160}
-                      height={40}
-                    />
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+          <TripAdvisorBadge />
 
           {/* Divider */}
           <div className="hidden sm:block w-px h-16 bg-[#C8B99A]" />
@@ -88,26 +49,17 @@ export default function RatingsBar() {
             </p>
 
             <a
-              href={GOOGLE_MAPS_URL}
+              href={url}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center gap-1 group"
             >
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg
-                    key={star}
-                    className="w-5 h-5 text-[#FBBC04]"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    aria-hidden="true"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
+              <Stars value={rating} />
               <span className="text-sm font-semibold text-charcoal">
-                4.5 / 5
+                {rating.toFixed(1)} / 5
+                {count ? (
+                  <span className="font-normal text-charcoal/60"> · {count.toLocaleString("en-IN")} reviews</span>
+                ) : null}
               </span>
               <span className="text-xs text-charcoal/50">
                 View on Google Maps
