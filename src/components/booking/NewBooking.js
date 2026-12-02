@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
 import "react-datepicker/dist/react-datepicker.css";
@@ -154,6 +155,7 @@ const NewBooking = () => {
       return;
     }
 
+    track("generate_lead", { form_id: "booking_request", page_path: window.location.pathname, offer_type: "stay" });
     // Create WhatsApp message (minimal version to avoid length limits)
     const checkInSimple = checkIn.toISOString().split("T")[0]; // 2025-10-04
 

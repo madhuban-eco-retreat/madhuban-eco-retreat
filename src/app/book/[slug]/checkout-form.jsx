@@ -13,6 +13,7 @@ import {
 } from "@/lib/booking/occupancy";
 import { MEAL_PLANS, MEAL_PLAN_CODES, DEFAULT_MEAL_PLAN } from "@/lib/pricing/config.mjs";
 import { hasTariff, formatInr } from "@/lib/pricing/rate-card.mjs";
+import { track } from "@/lib/analytics";
 
 /** "two" reads better than "2" in a sentence; anything unexpected falls back to the digit. */
 const ADULT_WORDS = ["zero", "one", "two", "three", "four", "five", "six"];
@@ -99,6 +100,11 @@ export function CheckoutForm({
   // (MAP) — scoped to just this guest-facing selector so admin defaults and
   // pricing fallbacks elsewhere are untouched.
   const [mealPlan, setMealPlan] = useState("AP");
+  // GA4 begin_checkout: once per visit to this page.
+  useEffect(() => {
+    track("begin_checkout", { item_id: slug, currency: "INR" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [couponCode, setCouponCode] = useState("");
   const activeCouponRef = useRef("");
   const requestSeq = useRef({});

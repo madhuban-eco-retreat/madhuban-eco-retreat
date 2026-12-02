@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { appendLead } from "@/lib/sheets";
+import { checkRateLimit } from "@/lib/ratelimit";
+
+// Public endpoint that writes to a Google Sheet: cap every field so one request
+// cannot stuff the sheet, and rate-limit per IP like the other public routes.
+const clip = (v, n = 200) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +19,14 @@ function generateLeadId() {
 }
 
 export async function POST(request) {
+  const rl = await checkRateLimit(request);
+  if (rl.limited) {
+    return NextResponse.json(
+      { success: false, error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfter) } },
+    );
+  }
+
   let body;
   try {
     body = await request.json();
@@ -24,8 +37,15 @@ export async function POST(request) {
     );
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const phone = cleanPhone(body.phone);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json(
+      { success: false, error: "Invalid body" },
+      { status: 400 },
+    );
+  }
+
+  const name = clip(body.name, 100);
+  const phone = cleanPhone(body.phone).slice(0, 20);
   const digits = phone.replace(/\D/g, "");
 
   if (!name) {
@@ -51,21 +71,21 @@ export async function POST(request) {
       timestamp: new Date().toISOString(),
       name,
       phone,
-      package: body.package || "",
-      stayType: body.stayType || "",
-      checkin: body.checkin || "",
-      guests: body.guests || "",
-      estimate: body.estimate || "",
-      utmSource: body.utmSource || "",
-      utmMedium: body.utmMedium || "",
-      utmCampaign: body.utmCampaign || "",
-      utmTerm: body.utmTerm || "",
-      utmContent: body.utmContent || "",
-      gclid: body.gclid || "",
-      wbraid: body.wbraid || "",
-      gbraid: body.gbraid || "",
-      landingPage: body.landingPage || "",
-      userAgent: body.userAgent || "",
+      package: clip(body.package),
+      stayType: clip(body.stayType),
+      checkin: clip(body.checkin),
+      guests: clip(body.guests),
+      estimate: clip(body.estimate),
+      utmSource: clip(body.utmSource),
+      utmMedium: clip(body.utmMedium),
+      utmCampaign: clip(body.utmCampaign),
+      utmTerm: clip(body.utmTerm),
+      utmContent: clip(body.utmContent),
+      gclid: clip(body.gclid),
+      wbraid: clip(body.wbraid),
+      gbraid: clip(body.gbraid),
+      landingPage: clip(body.landingPage),
+      userAgent: clip(body.userAgent),
       ipAddress,
       status: "new",
     });

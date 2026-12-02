@@ -83,7 +83,7 @@ const MainNavigation = () => {
         <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
             <a
-              href="tel:+917895432160"
+              href={`tel:+${phone}`}
               className="flex items-center hover:text-warm-beige"
             >
               <Phone className="w-4 h-4 mr-1" />
@@ -119,7 +119,7 @@ const MainNavigation = () => {
       <header className="sticky top-0 z-50 w-full bg-primary-gray shadow-lg">
         <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full py-3 flex justify-between items-center relative">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 z-20">
+          <Link href="/" className="flex min-w-0 items-center space-x-2 min-[400px]:space-x-3 z-20">
             {/* Height is set explicitly to match the two-line text block's
                 height, with width left to follow the SVG's own aspect ratio
                 (no fixed width) — a fixed-width box was under-filling
@@ -128,13 +128,13 @@ const MainNavigation = () => {
             <img
               src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/Madhuban_Logo_tight_crop.svg"
               alt="Madhuban Eco Retreat"
-              className="object-contain h-14 md:h-16 w-auto shrink-0"
+              className="object-contain h-12 min-[400px]:h-14 md:h-16 w-auto shrink-0"
             />
-            <div className="flex flex-col justify-center">
-              <div className="font-primary tracking-wide text-xl md:text-2xl font-bold text-earth-brown leading-tight whitespace-nowrap">
+            <div className="flex min-w-0 flex-col justify-center">
+              <div className="font-primary tracking-wide text-base min-[400px]:text-xl md:text-2xl font-bold text-earth-brown leading-tight whitespace-nowrap">
                 Madhuban Eco Retreat
               </div>
-              <p className="font-primary tracking-wider text-xs md:text-sm text-earth-brown leading-tight whitespace-nowrap">
+              <p className="font-primary tracking-wider text-[10px] min-[400px]:text-xs md:text-sm text-earth-brown leading-tight whitespace-nowrap">
                 Ratapani Tiger Reserve, Bhopal
               </p>
             </div>
@@ -230,9 +230,10 @@ const MainNavigation = () => {
 
           {/* Mobile Menu */}
           <div
-            className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out min-h-screen pt-20 px-6 ${
-              isMenuOpen ? "translate-x-0" : "translate-x-full"
+            className={`fixed inset-0 z-40 bg-white transform transition-[transform,visibility] duration-300 ease-in-out min-h-screen pt-20 px-6 ${
+              isMenuOpen ? "translate-x-0 visible" : "translate-x-full invisible"
             }`}
+            aria-hidden={!isMenuOpen}
           >
             {/* Close Button */}
             <button

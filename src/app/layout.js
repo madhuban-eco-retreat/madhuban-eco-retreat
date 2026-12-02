@@ -1,6 +1,6 @@
 import "../styles/globals.css";
 import "../styles/variables.css";
-import Script from "next/script";
+import Analytics from "@/components/analytics/Analytics";
 import { Playfair_Display, Lato } from "next/font/google";
 
 // Self-hosted via next/font (downloaded at build time, served from this
@@ -47,45 +47,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${playfairDisplay.variable} ${lato.variable}`}>
-      <head>
-        <Script
-          strategy="afterInteractive"
-          src="https://t.contentsquare.net/uxa/d252099aa0f2e.js"
-        ></Script>
-        <Script
-          strategy="afterInteractive"
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-DBTW8G5KT3"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-DBTW8G5KT3')`}
-        </Script>
-
-        <Script id="googletagmanager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-MKKPGJ72');`}
-        </Script>
-      </head>
-
       <body className="antialiased">
-        <noscript
-          dangerouslySetInnerHTML={{
-            __html: `
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-MKKPGJ72"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe>
-    `,
-          }}
-        />
+        <Analytics />
 
         {children}
       </body>

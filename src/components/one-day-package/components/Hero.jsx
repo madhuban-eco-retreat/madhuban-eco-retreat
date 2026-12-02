@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { phone } from "@/utills/constants";
+import { waLink } from "@/lib/contact";
 
 export const Hero = () => {
   return (
@@ -18,7 +18,7 @@ export const Hero = () => {
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <h1 className="bannerHeading   mb-8 leading-[1.1] text-white  primary-font-family ">
-          Experience a Nature-Filled Day at Madhuban Eco Retreat
+          Day Outing Near Bhopal at Madhuban Eco Retreat
         </h1>
 
         <p className="text-lg md:text-xl text-white max-w-2xl mx-auto mb-10 leading-relaxed ">
@@ -27,15 +27,15 @@ export const Hero = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <button
-            title=" Book Your Day Outing"
-            onClick={() => {
-              window.open(`https://wa.me/${phone}`, "_blank");
-            }}
-            className=" sm:w-auto bg-primary-gray2 text-white px-8 py-4 rounded-full font-bold text-sm md:text-lg hover:bg-(--primary-gray2) cursor-pointer transition-all transform hover:scale-105 active:scale-95 "
+          <a
+            href={waLink("Hi, I'd like to book a day outing at Madhuban Eco Retreat. Date: ___, guests: ___")}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-link-location="cta"
+            className=" sm:w-auto bg-primary-gray2 text-white px-8 py-4 rounded-full font-bold text-sm md:text-lg hover:bg-(--primary-gray2) inline-block text-center transition-all transform hover:scale-105 active:scale-95 "
           >
             Book Your Day Outing
-          </button>
+          </a>
         </div>
       </div>
     </section>

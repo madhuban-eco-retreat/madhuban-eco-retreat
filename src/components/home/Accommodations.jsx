@@ -114,7 +114,7 @@ const Accommodations = () => {
             Eco-Luxury Stays in the Heart of Ratapani
           </h3>
           <p className="mt-1 max-w-2xl text-justify md:text-center mx-auto text-sm md:text-lg text-white px-4 tracking-wide font-arial-narrow">
-            Every stay at Madhuban Eco Retreat is designed...
+            Every stay at Madhuban Eco Retreat is designed to bring you closer to the forest, without giving up comfort.
           </p>
         </motion.div>
 

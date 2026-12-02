@@ -79,6 +79,7 @@ export async function generateMetadata({ params }) {
   }
 
   return buildMetadata({
+    noIndex: true,
     title: category.meta_title || `${category.name} — Madhuban Eco Retreat Blog`,
     description:
       category.meta_description ||

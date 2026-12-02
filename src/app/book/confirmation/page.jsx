@@ -1,9 +1,20 @@
+import { TEL_HREF, WA_URL } from "@/lib/contact";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { mealPlanFacts } from "@/lib/booking/meal-plan";
 import Link from "next/link";
 import { ALL_ROOMS_URL, stayPageForRoomSlug } from "@/lib/rooms/booking-links";
 import { splitGst } from "@/lib/gst";
 import { DownloadConfirmationButton } from "./download-pdf";
+import TrackPurchase from "./track-purchase";
+
+// The page opens with just a booking reference, so the guest's email is shown
+// masked: anyone who guesses a reference should not be able to read it.
+function maskEmail(email) {
+    if (typeof email !== "string" || !email.includes("@"))
+        return "your email";
+    const [user, domain] = email.split("@");
+    return `${user.slice(0, 2)}${"*".repeat(Math.max(user.length - 2, 2))}@${domain}`;
+}
 export const metadata = {
     title: "Booking Confirmed",
     robots: { index: false, follow: false },
@@ -106,6 +117,7 @@ export default async function ConfirmationPage({ searchParams }) {
         : null;
     const nights = Math.round((new Date(booking.checkout).getTime() - new Date(booking.checkin).getTime()) / 86400000);
     return (<div className="py-12 px-4">
+      <TrackPurchase transactionId={booking.booking_ref} value={totalAmount} itemId={room?.slug ?? ""} itemName={room?.name ?? ""}/>
       <div className="mx-auto max-w-2xl">
         {/* Success banner */}
         <div className="mb-8 text-center">
@@ -128,7 +140,7 @@ export default async function ConfirmationPage({ searchParams }) {
               + {extraRoomsCount} more room{extraRoomsCount > 1 ? "s" : ""} in this booking — each has been confirmed and a separate confirmation email sent for it.
             </p>)}
           <p className="mt-3 font-body text-sm text-charcoal/70">
-            A confirmation email has been sent to {guest?.email ?? "your email"}.
+            A confirmation email has been sent to {maskEmail(guest?.email)}.
           </p>
         </div>
 
@@ -266,14 +278,14 @@ export default async function ConfirmationPage({ searchParams }) {
           </h2>
           <p className="font-body text-sm text-charcoal/70">
             Message or call us any time on WhatsApp at{" "}
-            <a href="tel:+919770558419" className="font-medium text-earth-brown underline-offset-4 hover:underline">
+            <a href={TEL_HREF} className="font-medium text-earth-brown underline-offset-4 hover:underline">
               +91 97705 58419
             </a>
           </p>
         </section>
 
         <div className="grid grid-cols-2 gap-4">
-          <a href={`https://wa.me/919770558419?text=${encodeURIComponent(`Hi, I have a confirmed booking at Madhuban (ref: ${booking.booking_ref}). Looking forward to my stay!`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-xl bg-earth-brown font-body text-sm font-medium text-ivory transition-colors hover:bg-earth-brown/90">
+          <a href={`${WA_URL}?text=${encodeURIComponent(`Hi, I have a confirmed booking at Madhuban (ref: ${booking.booking_ref}). Looking forward to my stay!`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-xl bg-earth-brown font-body text-sm font-medium text-ivory transition-colors hover:bg-earth-brown/90">
             WhatsApp Us
           </a>
           {room && (<Link href={stayPageForRoomSlug(room.slug)} className="inline-flex h-12 items-center justify-center rounded-xl border border-earth-brown font-body text-sm font-medium text-earth-brown transition-colors hover:bg-earth-brown hover:text-ivory">

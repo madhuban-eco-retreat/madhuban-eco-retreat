@@ -1,6 +1,9 @@
 "use client";
 import { useEffect } from "react";
 
+// TODO(owner): this listing is filed under "Dongri, Sehore District" and may not
+// match the property address (Salkanpur Road, Bori, Rehti). Confirm the right
+// TripAdvisor listing and replace this URL and the widget below.
 const TRIPADVISOR_URL =
   "https://www.tripadvisor.co.uk/Hotel_Review-g19862956-d19859032-Reviews-Madhuban_Eco_Retreat-Dongri_Sehore_District_Madhya_Pradesh.html";
 const GOOGLE_MAPS_URL =

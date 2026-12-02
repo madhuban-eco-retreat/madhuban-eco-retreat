@@ -45,6 +45,7 @@ export default function DisclaimerPage() {
 }
 
 export const metadata = buildMetadata({
+  noIndex: true,
   title: "Disclaimer | Madhuban Eco Retreat Ratapani Near Bhopal",
   description:
     "Read the official disclaimer of Madhuban Eco Retreat covering website information, nature activities, wildlife experiences, liability and external links.",

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { phone } from "@/utills/constants";
@@ -315,6 +316,8 @@ export default function MadhubanLandingPage({ variant = "weekend" }) {
       userAgent:
         typeof navigator !== "undefined" ? navigator.userAgent : "",
     };
+
+    track("generate_lead", { form_id: "landing_enquiry", page_path: window.location.pathname, offer_type: tab === "overnight" ? "stay" : "day_outing" });
 
     try {
       fetch("/api/leads", {

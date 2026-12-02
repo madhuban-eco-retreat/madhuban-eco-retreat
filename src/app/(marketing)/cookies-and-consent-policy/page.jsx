@@ -45,6 +45,7 @@ export default function PrivacyPolicy() {
 }
 
 export const metadata = buildMetadata({
+  noIndex: true,
   title: "Cookies & Consent Policy | Madhuban Eco Retreat, Ratapani",
   description:
     "Learn how Madhuban Eco Retreat uses cookies to improve website experience, analytics, functionality and how you can manage your cookie preferences.",

@@ -40,6 +40,7 @@ export default function PrivacyPolicyPage() {
 }
 
 export const metadata = buildMetadata({
+  noIndex: true,
   title: "Privacy Policy - Madhuban Eco Retreat, Near Bhopal",
   description:
     "Read the Madhuban Eco Retreat privacy policy to learn how we collect, use and protect your personal information when you visit or contact us.",

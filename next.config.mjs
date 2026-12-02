@@ -84,6 +84,20 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ── Duplicate URLs → canonical (single hop) ────────────────────────
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      {
+        source: "/experiences/bird-watching-&-wilderness",
+        destination: "/experiences/bird-watching-and-wilderness",
+        permanent: true,
+      },
+      {
+        source: "/rooms/pool-side-room",
+        destination: "/stay-in-ratapani-tiger-reserve/pool-side-villa",
+        permanent: true,
+      },
+
       // ── Room slug renames ──────────────────────────────────────────────
       // The rooms table was re-slugged (mud-villa → mud-house-standard,
       // mud-house-2 → mud-house-premium, pool-side-room → pool-side-villa).
@@ -360,6 +374,36 @@ const nextConfig = {
     ];
   },
   async headers() {
+    // Baseline security headers on every response. No Content-Security-Policy
+    // yet: the site loads GTM, GA, Contentsquare, Razorpay and the TripAdvisor
+    // widget, so a CSP needs a report-only trial first to avoid breaking them.
+    const securityHeaders = [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(self)",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+        ],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+
     // These long-lived "immutable" caches are safe in production, where
     // Next.js content-hashes static filenames — a changed file gets a new
     // name, so caching the old one forever is harmless. In `next dev`
@@ -368,9 +412,10 @@ const nextConfig = {
     // hard refresh. That's very likely why CSS/JS changes kept appearing
     // not to have applied during local testing — this was never a code bug.
     if (process.env.NODE_ENV !== "production") {
-      return [];
+      return securityHeaders;
     }
     return [
+      ...securityHeaders,
       // Static assets - 1 year
       {
         source: "/_next/static/(.*)",

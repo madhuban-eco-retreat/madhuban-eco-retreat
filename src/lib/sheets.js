@@ -25,7 +25,16 @@ async function getSheet() {
   return doc.sheetsByIndex[0];
 }
 
-export async function appendLead(lead) {
+// A cell starting with = + - or @ is evaluated as a formula by Sheets, so
+// attacker-supplied text there could run =IMPORTXML(...) and similar. Prefix
+// with an apostrophe so it is stored as plain text.
+const safeCell = (v) =>
+  typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+
+export async function appendLead(rawLead) {
+  const lead = Object.fromEntries(
+    Object.entries(rawLead).map(([k, v]) => [k, k === "phone" ? v : safeCell(v)]),
+  );
   const sheet = await getSheet();
   await sheet.addRow({
     Timestamp: lead.timestamp,
