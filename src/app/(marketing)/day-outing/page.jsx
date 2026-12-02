@@ -62,9 +62,9 @@ const OneDayPackagePage = () => {
 export default OneDayPackagePage;
 
 export const metadata = buildMetadata({
-  title: "Resort Near Bhopal for Day Outing | Pool & Lunch Package",
+  title: "Day Outing Near Bhopal ₹1,500 | Pool, Meals & Nature Walk",
   description:
-    "Book a resort near Bhopal for a day outing — pool access, breakfast, lunch, nature walks and games, all in one day. From ₹1,500 per person.",
+    "One-day picnic package 1 hr from Bhopal: breakfast, lunch, high tea, pool, trails and games for ₹1,500 per person + GST. Families and groups welcome.",
   path: "/day-outing",
   keywords: [
     "resorts near bhopal for day outing",

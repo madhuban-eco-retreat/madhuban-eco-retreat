@@ -103,9 +103,9 @@ const BookingModal = () => {
 };
 
 export const metadata = buildMetadata({
-  title: "Resort in Ratapani | Book Your Eco-Luxury Jungle Stay",
+  title: "Book Your Stay | Madhuban Eco Retreat, Ratapani",
   description:
-    "Book a resort in Ratapani, on the edge of the Tiger Reserve near Bhopal — safari tents, mud houses, pool villas and more. Check prices and availability.",
+    "Check live availability and book safari tents, mud houses, glamping and pool villas in Ratapani Tiger Reserve. Best rates when you book direct, no booking fees.",
   path: "/booking",
   keywords: [
     "resort in ratapani",

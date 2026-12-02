@@ -61,7 +61,7 @@ export const Packages = () => {
           <DecorativeHeading text={"Day Outing Package"} color="#fff" as="h2" />
 
           <p className="text-white font-light md:text-lg">
-            One price. All-inclusive luxury. Memories for a lifetime.
+            One price: ₹1,500 per person + GST. Meals, pool and nature activities included.
           </p>
         </div>
 

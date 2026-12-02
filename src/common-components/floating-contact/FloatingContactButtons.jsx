@@ -13,7 +13,7 @@ import { FaPhone, FaWhatsapp } from "react-icons/fa";
  */
 export default function FloatingContactButtons() {
   return (
-    <div className="fixed right-4 md:right-6 bottom-24 md:bottom-28 z-40 flex flex-col gap-3">
+    <div className="fixed right-6 bottom-28 z-40 hidden flex-col gap-3 md:flex">
       <a
         href={TEL_HREF}
         aria-label="Call Madhuban Eco Retreat"

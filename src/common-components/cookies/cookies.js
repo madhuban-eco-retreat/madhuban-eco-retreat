@@ -112,7 +112,7 @@ const CookiesPopup = () => {
 
   return (
     <>
-      <div className="fixed bottom-3 md:bottom-5 left-0 right-0 mx-2 md:mx-5 lg:mx-12 z-30">
+      <div className="fixed bottom-[4.75rem] md:bottom-5 left-0 right-0 mx-2 md:mx-5 lg:mx-12 z-30">
         <Box
           className="flex flex-col sm:flex-row gap-1.5 sm:gap-3 items-center bg-primary-gray rounded-xl sm:rounded-full px-3 py-2"
           sx={{
