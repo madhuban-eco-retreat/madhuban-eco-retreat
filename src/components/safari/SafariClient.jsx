@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 /**
  * Small interactive pieces for the Ratapani Tiger Safari page. Everything here

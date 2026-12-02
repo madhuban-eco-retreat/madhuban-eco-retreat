@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 /**
  * Single still hero for the Stay page: the lodge at dusk (the last picture of

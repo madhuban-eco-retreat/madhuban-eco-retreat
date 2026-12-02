@@ -99,9 +99,9 @@ const ExperiencesPage = () => {
 export default ExperiencesPage;
 
 export const metadata = buildMetadata({
-  title: "Nature Experiences Ratapani | Forest Walks & Birding",
+  title: "Things to Do in Ratapani | Safari, Hikes & Birding",
   description:
-    "Explore nature trails, bird watching, and recreational activities at Madhuban Eco Retreat near Bhopal. Eco-friendly experiences in Ratapani Wildlife Sanctuary.",
+    "Things to do in Ratapani Tiger Reserve with Madhuban Eco Retreat near Bhopal: jungle safari, the Ratapani hike, bird watching, forest walks and outdoor activities.",
   path: "/experiences",
   ogImage: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-og-social-1200x630.jpg",
   keywords: [

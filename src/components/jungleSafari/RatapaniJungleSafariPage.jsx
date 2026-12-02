@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import {
   ArrowRight,

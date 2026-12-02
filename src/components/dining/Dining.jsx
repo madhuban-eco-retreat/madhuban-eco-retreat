@@ -8,7 +8,7 @@ import DiningOptions from "./DiningOptions";
 import CommonFaqs from "@/common-components/faqs/CommonFaqs";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { getAltFromUrl } from "@/utills/helperFunctions";
 
 const foodAndDiningFaqs = [
@@ -274,7 +274,7 @@ const Dining = () => {
                     className="media-item"
                     onClick={() => setSelectedMedia(video)}
                   >
-                    <video>
+                    <video preload="metadata" muted playsInline>
                       <source src={video.url} type="video/mp4" />
                     </video>
                     <div className="media-title">{video.title}</div>

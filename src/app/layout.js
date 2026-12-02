@@ -1,7 +1,7 @@
 import "../styles/globals.css";
 import "../styles/variables.css";
 import Script from "next/script";
-import { Playfair_Display, Lato } from "next/font/google";
+import { Playfair_Display, Lato, Archivo_Narrow } from "next/font/google";
 
 // Self-hosted via next/font (downloaded at build time, served from this
 // domain) instead of the previous `@import url(fonts.googleapis.com/...)` in
@@ -19,6 +19,18 @@ const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-playfair-display",
+  display: "swap",
+});
+
+// The brand book (MADHUBAN STATIONERY DESIGN, 2024) sets Arial Narrow as the
+// secondary face. Arial Narrow is a licensed Monotype font that most phones do
+// not have, so the `font-arial-narrow` utility used for taglines and labels
+// fell back to Lato. Archivo Narrow is the closest open-licence match; it is
+// self-hosted by next/font like the other two faces.
+const archivoNarrow = Archivo_Narrow({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-archivo-narrow",
   display: "swap",
 });
 
@@ -46,7 +58,7 @@ export const metadata = {
 // has to keep firing.
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${playfairDisplay.variable} ${lato.variable}`}>
+    <html lang="en" className={`${playfairDisplay.variable} ${lato.variable} ${archivoNarrow.variable}`}>
       <head>
         <Script
           strategy="afterInteractive"

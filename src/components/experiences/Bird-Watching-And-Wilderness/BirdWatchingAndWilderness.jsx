@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
+import HeroVideo from "@/common-components/video/HeroVideo";
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -187,21 +188,11 @@ const BirdWatchingAndWilderness = () => {
     <div className="min-h-screen bg-[#b4a681d8]">
       {/* Hero Section */}
       <section className="relative h-[100vh] w-full overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover"
-        >
-          <source
-            src={
-              "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/birds-watch/wilderness.mp4"
-            }
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
+        <HeroVideo
+          poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/birds-watch/best-wildlife-view.jpg"
+          posterAlt="Bird watching in the wilderness of Ratapani Tiger Reserve near Madhuban Eco Retreat"
+          video={"https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/experiences/birds-watch/wilderness.mp4"}
+        />
 
         <div className="absolute inset-0 bg-opacity-50 flex flex-col items-center justify-center text-white px-4">
           <h1 className="bannerHeading font-primary mb-4">

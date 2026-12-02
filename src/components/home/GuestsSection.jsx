@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 import { motion } from "framer-motion";
 import { getAltFromUrl } from "@/utills/helperFunctions";

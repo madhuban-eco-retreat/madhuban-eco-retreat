@@ -253,7 +253,7 @@ const mudHouseMetadata = {
 };
 
 const poolSideMetadata = {
-  title: "Pool Villa Near Bhopal | Private Villa in Ratapani",
+  title: "Pool Side Villa Near Bhopal | Private Pool in Ratapani",
 
   description:
     "A private pool villa near Bhopal on the edge of Ratapani Tiger Reserve — infinity pool, forest views, boutique interiors. Only one available — book direct.",
@@ -957,7 +957,10 @@ export const accommodationsData = [
     slug: "safari-tent",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/safari-tent/safari-tent.mp4",
-    altText: "Exterior view of a charming safari tent nestled in greenery",
+    // Still frame shown until the visitor presses play, so the room hero is
+    // never a black box while the MP4 loads.
+    poster: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/safari-tent/stay-at-safari-tent-madhuban-eco-retreat.avif",
+    altText: "Safari tent house at Madhuban Eco Retreat in Ratapani Tiger Reserve near Bhopal",
     descriptions: [
       "Experience the charm of a true safari tent in Ratapani, designed for travelers who wish to immerse themselves in nature without compromising on comfort. Set on raised platforms beside a gentle stream and overlooking forested mountains, these classic safari-style tents offer one of the most serene and authentic Ratapani jungle stay experiences near Bhopal. As part of the Madhuban Eco Retreat, our safari tent house sits at the heart of a premier Ratapani wildlife lodge, surrounded by the rich biodiversity of the sanctuary.",
 
@@ -1016,11 +1019,14 @@ export const accommodationsData = [
   },
   {
     id: 2,
-    name: "Mud House – Traditional Gond Architecture with Modern Comfort",
+    name: "Mud House near Bhopal – Traditional Gond Architecture with Modern Comfort",
     slug: "mud-house-standard",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/mud-house/mud-villa.mp4",
-    altText: "Exterior view of a charming safari tent nestled in greenery",
+    // Still frame shown until the visitor presses play, so the room hero is
+    // never a black box while the MP4 loads.
+    poster: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/mud-house/mud-house-image-madhuban-eco-retreat-bhopal.avif",
+    altText: "Mud house in Gond architecture at Madhuban Eco Retreat near Bhopal",
     descriptions: [
       "Experience the warmth and simplicity of earth-inspired living in our Mud Houses, crafted using the traditional vernacular architecture of the Gond tribes. Nestled in the heart of our 5-acre organic orchard, these cottages offer an immersive and peaceful stay surrounded by greenery, birdsong, and nature’s calm.",
       "Each Mud House features a spacious AC room, an annexed lobby, front and backyard verandas, and a beautifully designed luxury washroom with ethnic styling. The rooftop seating area offers a stunning 360-degree view of the entire resort—perfect for sunrise chai, reading, or stargazing on quiet evenings.",
@@ -1087,11 +1093,14 @@ export const accommodationsData = [
   },
   {
     id: 3,
-    name: "Pool Side Villa – Luxury Eco Stay by the Water",
+    name: "Pool Side Villa near Bhopal – Luxury Eco Stay by the Water",
     slug: "pool-side-villa",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/pool/pool-side.mp4",
-    altText: "A beautiful treehouse offering panoramic views of the forest",
+    // Still frame shown until the visitor presses play, so the room hero is
+    // never a black box while the MP4 loads.
+    poster: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/pool/pool-side-vila-madhuban-eco-retreat-bhopal.avif",
+    altText: "Pool side villa with private pool at Madhuban Eco Retreat near Bhopal",
     descriptions: [
       "Discover serenity and slow living in our private poolside villa in Ratapani, designed for travelers seeking comfort, privacy, and a refreshing nature-dipped experience. Wake up to gentle sunlight shimmering on the eco-pool, breathe in the fresh forest air, and enjoy calm moments surrounded by greenery. As one of the most stunning villas in Bhopal with a private pool experience, Madhuban's Pool Side Villa redefines what a nature retreat can feel like.",
       "Perfect for families, couples, and wellness seekers, this poolside villa near Bhopal blends eco-conscious design with boutique luxury — among the villas in Bhopal and its surrounding forests, it's built for travelers who want water, greenery and quiet in one stay. Among the finest resorts with swimming pools near Bhopal, Madhuban offers a stay that is as peaceful as it is beautiful. Whether you prefer a morning dip, a quiet poolside chai, or calm evenings under the stars, this luxury villa with pool near Bhopal invites you to reconnect with yourself and nature. Couples looking for a private, romantic escape will find this poolside villa in Ratapani for couples an especially memorable choice.",
@@ -1146,7 +1155,7 @@ export const accommodationsData = [
   },
   {
     id: 4,
-    name: "Glamping Tents – Boutique Comfort in the Heart of Ratapani ",
+    name: "Glamping Tents near Bhopal – Boutique Comfort in the Heart of Ratapani",
     slug: "glamping-tents",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/glamping-tent/glamping-tents-image-madhuban-eco-retreat-bhopal.avif",
@@ -1206,11 +1215,11 @@ export const accommodationsData = [
   },
   {
     id: 5,
-    name: "Camping Tent – Nature-First Camping in the Heart of Ratapani",
+    name: "Camping Tent near Bhopal – Nature-First Camping in the Heart of Ratapani",
     slug: "camping-tent",
     image:
       "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/camping-tent/camping-tent-new-madhuban-eco-retreat-bhopal.avif",
-    altText: "A beautiful treehouse offering panoramic views of the forest",
+    altText: "Camping tent in the forest at Madhuban Eco Retreat, Ratapani, near Bhopal",
     descriptions: [
       "Experience the thrill of outdoor living with our Camping Tents, designed for travelers who want true closeness to nature. Set against the serene backdrop of Ratapani’s forest, this stay offers peaceful nights, fresh morning air, and uninterrupted views of the night sky.",
 

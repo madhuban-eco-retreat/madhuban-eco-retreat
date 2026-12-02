@@ -18,7 +18,7 @@ export const Hero = () => {
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <h1 className="bannerHeading   mb-8 leading-[1.1] text-white  primary-font-family ">
-          Experience a Nature-Filled Day at Madhuban Eco Retreat
+          Day Outing Near Bhopal at Madhuban Eco Retreat
         </h1>
 
         <p className="text-lg md:text-xl text-white max-w-2xl mx-auto mb-10 leading-relaxed ">

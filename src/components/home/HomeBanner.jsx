@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import BookingWidget from "../BookingWidget";
 
 const heroSlides = [
@@ -13,10 +13,26 @@ const heroSlides = [
 
 export default function HomeBanner() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  // Slides are stacked in the viewport, so "lazy" alone would still fetch all
+  // five large photos on first paint. Only the current slide and the one after
+  // it are mounted; the rest are added as the slideshow reaches them.
+  // `reached` is the furthest slide shown so far; a manual jump via the dots
+  // simply mounts that slide on demand.
+  const [reached, setReached] = useState(0);
+  const isMounted = (index) => index <= reached + 1 || index === currentSlide;
+
+  const goTo = (index) => {
+    setCurrentSlide(index);
+    setReached((r) => Math.max(r, index));
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+      setCurrentSlide((prev) => {
+        const next = (prev + 1) % heroSlides.length;
+        setReached((r) => Math.max(r, next));
+        return next;
+      });
     }, 6000);
     return () => clearInterval(interval);
   }, []);
@@ -26,13 +42,15 @@ export default function HomeBanner() {
       <section className="relative h-[60vh] md:h-screen w-full overflow-hidden">
         {heroSlides.map((slide, index) => (
           <div key={index} className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"}`}>
-            <Image src={slide.image} alt={slide.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} sizes="(max-width: 768px) 100vw, 100vw" quality={95} className={`object-cover ${slide.position}`} />
+            {isMounted(index) && (
+              <Image src={slide.image} alt={slide.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} sizes="100vw" className={`object-cover ${slide.position}`} />
+            )}
             <div className="absolute inset-0 bg-[#3A3123]/15" />
           </div>
         ))}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex gap-2">
           {heroSlides.map((_, index) => (
-            <button key={index} onClick={() => setCurrentSlide(index)} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "bg-white w-6" : "bg-white/50 w-2"}`} aria-label={`Go to slide ${index + 1}`} />
+            <button key={index} onClick={() => goTo(index)} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "bg-white w-6" : "bg-white/50 w-2"}`} aria-label={`Go to slide ${index + 1}`} />
           ))}
         </div>
       </section>

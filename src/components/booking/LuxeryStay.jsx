@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import Link from "next/link";
 import { BookingBanner } from "./BookingBanner";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";

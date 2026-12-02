@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading.jsx";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 // The reveal animates position only, never opacity. Gating opacity on
 // whileInView means the server ships the cards at opacity:0 and nothing but

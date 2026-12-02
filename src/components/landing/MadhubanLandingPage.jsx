@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { phone } from "@/utills/constants";
 import { captureAttribution, readAttribution } from "@/utills/tracking";

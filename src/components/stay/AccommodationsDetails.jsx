@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import React from "react";
 // import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
@@ -105,7 +105,10 @@ const AccommodationDetail = () => {
                   <video
                     style={{ width: "100%", height: "100vh" }}
                     src={accommodation.image}
+                    poster={accommodation.poster}
+                    aria-label={accommodation.altText}
                     controls
+                    preload="none"
                     // autoPlay
                     // loop
                     className="w-full object-cover md:min-h-[80vh]"

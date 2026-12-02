@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import { BedDouble, Users, Leaf, Wifi, Sun, Waves, Bath, Tent, Utensils, ShieldCheck } from "lucide-react";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 

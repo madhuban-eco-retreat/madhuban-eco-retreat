@@ -104,9 +104,9 @@ const NearbyAttractionsPage = () => {
 export default NearbyAttractionsPage;
 
 export const metadata = buildMetadata({
-  title: "Nearby Attractions Ratapani | Places to Visit Near Bhopal",
+  title: "Things to Do Near Bhopal | Places to Visit Near Ratapani",
   description:
-    "Explore Ratapani Wildlife Sanctuary, Bhimbetka, Ginnorgarh Fort, Saru Maru Caves, Salkanpur Temple & Satpura attractions near Madhuban Eco Retreat.",
+    "Things to do near Bhopal: Ratapani Tiger Reserve, Bhimbetka, Ginnorgarh Fort, Saru Maru Caves, Salkanpur Temple and Satpura, all close to Madhuban Eco Retreat.",
   path: "/nearby-attractions",
   keywords: [
     "nearby attractions ratapani",

@@ -70,7 +70,9 @@ body {
   --font-poppins: var(--font-lato), "Lato", sans-serif;
   --font-openSans: var(--font-lato), "Lato", sans-serif;
   --font-inter: var(--font-lato), "Lato", sans-serif;
-  --font-arial-narrow: var(--font-lato), "Lato", sans-serif;
+  /* Brand secondary face (Arial Narrow in the brand book), rendered with the
+     self-hosted Archivo Narrow so it looks the same on every device. */
+  --font-arial-narrow: var(--font-archivo-narrow), "Arial Narrow", var(--font-lato), sans-serif;
 
   --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.05);
 

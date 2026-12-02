@@ -181,7 +181,7 @@ const StayPage = () => {
 export default StayPage;
 
 export const metadata = buildMetadata({
-  title: "Resort in Ratapani | Safari Tents, Villas & Mud Houses",
+  title: "Stay in Ratapani | Safari Tents, Pool Villa & Mud Houses",
   description:
     `A resort in Ratapani Tiger Reserve near Bhopal — choose safari tents, mud houses, glamping or a private pool villa. From ${formatInr(lowestRegularRate())}/night with meals. Book direct.`,
   path: "/stay-in-ratapani-tiger-reserve",

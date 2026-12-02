@@ -22,29 +22,56 @@ import {
 } from "@/utills/constants";
 import { isLandingRoute } from "@/utills/landingRoutes";
 
-// Desktop nav is deliberately short so the bar fits inside max-w-6xl without
-// wrapping. Everything trimmed from the top level is reachable under Explore,
-// and the mobile drawer still lists every destination flat.
-const navigation = [
-  { name: "Stay", path: "/stay-in-ratapani-tiger-reserve" },
-  { name: "Experiences", path: "/experiences" },
-  { name: "Nearby Attractions", path: "/nearby-attractions" },
-];
-
-const exploreLinks = [
+// Navigation is grouped by what guests come for, with the pages that earn
+// bookings (stays, day outing, safari) at the top level. Five groups plus
+// Book Now fit inside max-w-6xl on xl screens; the mobile drawer shows the
+// same groups as accordions so nothing is hidden behind a second level.
+export const navGroups = [
+  {
+    name: "Stays",
+    path: "/stay-in-ratapani-tiger-reserve",
+    links: [
+      { name: "Safari Tent", path: "/stay-in-ratapani-tiger-reserve/safari-tent" },
+      { name: "Pool Side Villa", path: "/stay-in-ratapani-tiger-reserve/pool-side-villa" },
+      { name: "Mud House", path: "/stay-in-ratapani-tiger-reserve/mud-house-standard" },
+      { name: "Glamping Tent", path: "/stay-in-ratapani-tiger-reserve/glamping-tents" },
+      { name: "Camping Tent", path: "/stay-in-ratapani-tiger-reserve/camping-tent" },
+      { name: "Compare all stays", path: "/stay-in-ratapani-tiger-reserve" },
+    ],
+  },
   { name: "Day Outing", path: "/day-outing" },
-  { name: "Dining", path: "/dining" },
-  { name: "About", path: "/about-us" },
-  { name: "Gallery", path: "/gallery" },
-  { name: "Blogs", path: "/blogs" },
-  { name: "Contact", path: "/contact-us" },
-];
-
-// Flat list for the mobile drawer, which has room for all of it.
-const mobileNavigation = [
-  { name: "Home", path: "/" },
-  ...navigation,
-  ...exploreLinks,
+  {
+    name: "Safari & Experiences",
+    path: "/experiences",
+    links: [
+      { name: "Ratapani Tiger Safari", path: "/ratapani-tiger-safari" },
+      { name: "Jungle Safari Packages", path: "/experiences/ratapani-jungle-safari" },
+      { name: "Ratapani Hike", path: "/experiences/ratapani-hike-experience" },
+      { name: "Bird Watching", path: "/experiences/bird-watching-and-wilderness" },
+      { name: "Forest Walks", path: "/experiences/forest-walks-and-nature-trails" },
+      { name: "Activities", path: "/experiences/recreational-facilities" },
+      { name: "All experiences", path: "/experiences" },
+    ],
+  },
+  {
+    name: "Plan Your Trip",
+    path: "/resorts-near-bhopal",
+    links: [
+      { name: "Resorts Near Bhopal", path: "/resorts-near-bhopal" },
+      { name: "Things to Do Near Bhopal", path: "/nearby-attractions" },
+      { name: "Dining", path: "/dining" },
+      { name: "Gallery", path: "/gallery" },
+      { name: "Blog", path: "/blogs" },
+    ],
+  },
+  {
+    name: "About",
+    path: "/about-us",
+    links: [
+      { name: "Our Story", path: "/about-us" },
+      { name: "Contact", path: "/contact-us" },
+    ],
+  },
 ];
 
 // Vector icons rather than the previous raster brand logos: these inherit
@@ -65,10 +92,12 @@ const isNavActive = (pathname, itemPath) => {
 
 const MainNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
   const pathname = usePathname();
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setOpenGroup(null);
   }, [pathname]);
 
   if (isLandingRoute(pathname)) return null;
@@ -83,7 +112,7 @@ const MainNavigation = () => {
         <div className="max-w-6xl mx-auto px-4 lg:px-8 w-full flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
             <a
-              href="tel:+917895432160"
+              href={`tel:+${phone}`}
               className="flex items-center hover:text-warm-beige"
             >
               <Phone className="w-4 h-4 mr-1" />
@@ -154,75 +183,53 @@ const MainNavigation = () => {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex xl:justify-center xl:flex-1 xl:mx-4 items-center font-inter">
-            {navigation.map((item) => (
-              <div key={item.name} className="relative group">
-                <Link
-                  href={item.path}
-                  className={`
-                              block px-4 py-2 text-base font-medium
-                              font-primary text-[rgb(120,100,60)]
-                              relative tracking-wide cursor-pointer whitespace-nowrap
-                              after:content-[''] after:absolute after:w-[calc(100%-2rem)]  ${
-                                isNavActive(pathname, item.path)
-                                  ? "after:scale-x-100"
-                                  : "after:scale-x-0"
-                              } after:h-[2px] after:bottom-0 after:left-4
-                              after:bg-[rgb(120,100,60)] after:origin-bottom-right after:transition-transform after:duration-300
-                             hover:after:scale-x-100
-                             hover:after:origin-bottom-left`}
-                >
-                  {item.name}
-                </Link>
-              </div>
-            ))}
-
-            {/* Explore dropdown - holds everything trimmed from the top level.
-              Opens on hover and on keyboard focus, so it stays reachable
-              without a pointer. */}
-            <div className="relative group">
-              <button
-                type="button"
-                aria-haspopup="true"
-                className={`
-                          inline-flex items-center gap-1 px-4 py-2 text-base font-medium
-                          font-primary text-[rgb(120,100,60)]
-                          relative tracking-wide cursor-pointer whitespace-nowrap
-                          after:content-[''] after:absolute after:w-[calc(100%-2rem)] ${
-                            exploreLinks.some((l) =>
-                              isNavActive(pathname, l.path),
-                            )
-                              ? "after:scale-x-100"
-                              : "after:scale-x-0"
-                          } after:h-[2px] after:bottom-0 after:left-4
-                          after:bg-[rgb(120,100,60)] after:origin-bottom-right after:transition-transform after:duration-300
-                         hover:after:scale-x-100
-                         hover:after:origin-bottom-left`}
-              >
-                Explore
-                <ChevronDown className="w-4 h-4" aria-hidden="true" />
-              </button>
-
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200">
-                <ul className="bg-white rounded-2xl shadow-lg py-2 w-56">
-                  {exploreLinks.map((link) => (
-                    <li key={link.name}>
-                      <Link
-                        href={link.path}
-                        className="block px-4 py-2 text-base font-medium font-primary text-earth-brown hover:bg-earth-brown/10 tracking-wide"
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          <nav aria-label="Main" className="hidden xl:flex xl:justify-center xl:flex-1 xl:mx-2 items-center">
+            {navGroups.map((group) => {
+              const active =
+                isNavActive(pathname, group.path) ||
+                (group.links || []).some((l) => isNavActive(pathname, l.path));
+              const underline = `after:content-[''] after:absolute after:w-[calc(100%-1.5rem)] ${
+                active ? "after:scale-x-100" : "after:scale-x-0"
+              } after:h-[2px] after:bottom-0 after:left-3 after:bg-[rgb(120,100,60)] after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left`;
+              const base =
+                "relative inline-flex items-center gap-1 px-3 py-2 text-base font-medium font-primary text-[rgb(120,100,60)] tracking-wide whitespace-nowrap";
+              if (!group.links) {
+                return (
+                  <Link key={group.name} href={group.path} className={`${base} ${underline}`}>
+                    {group.name}
+                  </Link>
+                );
+              }
+              // Opens on hover and on keyboard focus, so it stays reachable
+              // without a pointer. The group label itself links to its hub page.
+              return (
+                <div key={group.name} className="relative group">
+                  <Link href={group.path} aria-haspopup="true" className={`${base} ${underline}`}>
+                    {group.name}
+                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200">
+                    <ul className="bg-white rounded-2xl shadow-lg py-2 w-64">
+                      {group.links.map((link) => (
+                        <li key={link.path + link.name}>
+                          <Link
+                            href={link.path}
+                            className="block px-4 py-2 text-base font-medium font-primary text-earth-brown hover:bg-earth-brown/10 tracking-wide"
+                          >
+                            {link.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
 
           {/* Book Now Button - Desktop */}
           <Link
-            href="/stay-in-ratapani-tiger-reserve"
+            href="/booking"
             className="hidden xl:inline-flex items-center justify-center rounded-full px-7 py-3 font-primary text-base font-medium text-warm-beige bg-earth-brown hover:bg-[rgb(132,116,85)] transition-colors whitespace-nowrap"
           >
             Book Now
@@ -243,30 +250,71 @@ const MainNavigation = () => {
               <X className="w-6 h-6" />
             </button>
 
-            <nav className="flex flex-col space-y-4">
-              <div className="border-l-3 border-l-[rgb(110,97,70)] ">
-                {mobileNavigation.map((item) => {
-                  return (
-                    <div key={item.name}>
+            <nav aria-label="Main" className="flex flex-col space-y-4 overflow-y-auto max-h-[calc(100vh-6rem)] pb-8">
+              <ul className="border-l-3 border-l-[rgb(110,97,70)]">
+                <li>
+                  <Link
+                    href="/"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`block text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 ${
+                      pathname === "/" ? "text-white bg-primary-gray2 rounded-lg" : "text-charcoal"
+                    }`}
+                  >
+                    Home
+                  </Link>
+                </li>
+                {navGroups.map((group) => (
+                  <li key={group.name}>
+                    {group.links ? (
+                      <>
+                        <button
+                          type="button"
+                          aria-expanded={openGroup === group.name}
+                          onClick={() => setOpenGroup(openGroup === group.name ? null : group.name)}
+                          className="w-[calc(100%-1rem)] flex justify-between items-center text-left text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 text-charcoal"
+                        >
+                          {group.name}
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform ${openGroup === group.name ? "rotate-180" : ""}`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        {openGroup === group.name && (
+                          <ul className="ml-8 py-1">
+                            {group.links.map((link) => (
+                              <li key={link.path + link.name}>
+                                <Link
+                                  href={link.path}
+                                  onClick={() => setIsMenuOpen(false)}
+                                  className={`block px-4 py-2.5 text-base ${
+                                    pathname === link.path ? "text-earth-brown font-bold" : "text-charcoal"
+                                  }`}
+                                >
+                                  {link.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    ) : (
                       <Link
-                        href={item.path}
+                        href={group.path}
                         onClick={() => setIsMenuOpen(false)}
-                        className={`block  text-lg px-4 py-2  p-text border-b-1 border-b-gray-200 ml-4 ${
-                          pathname === item.path
-                            ? "text-white bg-primary-gray2 rounded-lg"
-                            : "text-charcoal hover:text-earth-brown"
+                        className={`block text-lg px-4 py-3 p-text border-b-1 border-b-gray-200 ml-4 ${
+                          pathname === group.path ? "text-white bg-primary-gray2 rounded-lg" : "text-charcoal"
                         }`}
                       >
-                        {item.name}
+                        {group.name}
                       </Link>
-                    </div>
-                  );
-                })}
-              </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
 
               {/* Book Now Button - Mobile */}
               <Link
-                href="/stay-in-ratapani-tiger-reserve"
+                href="/booking"
                 onClick={() => setIsMenuOpen(false)}
                 className="mt-6 w-full py-3 text-center rounded-full font-semibold  text-warm-beige bg-earth-brown hover:bg-[rgb(132,116,85)] transition"
               >

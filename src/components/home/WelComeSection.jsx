@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import ClickToPlayVideo from "@/common-components/video/ClickToPlayVideo";
 
 import { motion } from "framer-motion";
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
@@ -27,26 +28,6 @@ const itemVariants = {
 };
 
 const WelComeSection = () => {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const handleIntersection = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          video.play();
-        } else {
-          video.pause();
-        }
-      });
-    };
-    const observer = new window.IntersectionObserver(handleIntersection, {
-      threshold: 0.5,
-    });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
   return (
     <section className="   pb-8 md:px-8 bg-warm-beige min-h-[60vh] max640:pt-0 max640:text-center">
       <div className="max-w-7xl mx-auto px-2 py-7 md:px-6">
@@ -92,19 +73,14 @@ const WelComeSection = () => {
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 400, damping: 10 }}
           >
-            <video
-              id="about-video"
-              ref={videoRef}
+            {/* The intro film is ~95 MB, so it loads only when the visitor
+                presses play. Before, it autoplayed on every homepage visit. */}
+            <ClickToPlayVideo
               src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/welcome/madhuban-intro.mp4"
               poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/welcome/video-preview.avif"
-              preload="metadata"
-              autoPlay
-              className="rounded-lg shadow-xl w-full h-full object-cover"
-              loop
-              muted
-              playsInline
-              // Keep your exact styling
-              style={{ background: "#000", height: "400px" }}
+              posterAlt="Madhuban Eco Retreat intro film: forest stays in Ratapani Tiger Reserve near Bhopal"
+              label="Play the Madhuban Eco Retreat intro video"
+              className="rounded-lg shadow-xl w-full h-[400px] bg-black"
             />
           </motion.div>
         </motion.div>
