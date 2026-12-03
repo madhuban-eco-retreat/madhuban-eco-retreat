@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { TEL_HREF, WA_URL } from "@/lib/contact";
-import { track } from "@/lib/analytics";
 import {
   FaInstagram,
   FaFacebookF,
@@ -137,7 +136,6 @@ const MainNavigation = () => {
           <div className="flex items-center gap-5">
             <a
               href={TEL_HREF}
-              onClick={() => track("click_call", { page_path: pathname, link_location: "header" })}
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Phone className="w-3.5 h-3.5" aria-hidden="true" />
