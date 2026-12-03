@@ -317,7 +317,13 @@ export default function MadhubanLandingPage({ variant = "weekend" }) {
         typeof navigator !== "undefined" ? navigator.userAgent : "",
     };
 
-    track("generate_lead", { form_id: "landing_enquiry", page_path: window.location.pathname, offer_type: tab === "overnight" ? "stay" : "day_outing" });
+    track("generate_lead", {
+      form_id: "landing_enquiry",
+      page_path: window.location.pathname,
+      offer_type: tab === "overnight" ? "stay" : "day_outing",
+      value: estimate,
+      currency: "INR",
+    });
 
     try {
       fetch("/api/leads", {

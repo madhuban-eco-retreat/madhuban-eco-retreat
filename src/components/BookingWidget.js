@@ -10,6 +10,7 @@ import {
   ROOM_SLUGS,
   bookUrl,
 } from "@/lib/rooms/booking-links";
+import { track } from "@/lib/analytics";
 
 /**
  * The two accommodation values that are not room slugs. "all" names no
@@ -51,6 +52,9 @@ const BookingWidget = () => {
     }
 
     if (accommodationType === CAMPING) {
+      // Opened with window.open, not a link, so the site-wide click listener
+      // in Analytics.jsx can't see it. Report it here instead.
+      track("click_whatsapp", { page_path: window.location.pathname, link_location: "booking_widget" });
       window.open(CAMPING_WHATSAPP_URL, "_blank", "noopener,noreferrer");
       return;
     }
