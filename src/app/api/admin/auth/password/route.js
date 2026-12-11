@@ -80,17 +80,20 @@ export async function POST(req) {
     // Scope "local" revokes exactly the refresh token just minted and leaves the
     // admin's other devices signed in. A global sign-out here would mean one
     // login attempt on a phone silently kicked the same person off their desk.
-    try {
-        await verifier.auth.signOut({ scope: "local" });
-    }
-    catch (err) {
-        console.error("[admin/auth/password] could not revoke verification session:", err);
-    }
-
+    //
     // Authorisation, not just authentication. An account can hold a valid
     // password and still have no business in the panel — better it is turned
     // away here than handed a code and stopped one screen later.
-    if (!(await isAuthorisedAdmin(signIn.user.id, email))) {
+    //
+    // The two are independent, so they run together rather than one after the
+    // other; each is a round trip to Supabase and login was paying for both.
+    const [, authorised] = await Promise.all([
+        verifier.auth.signOut({ scope: "local" }).catch((err) => {
+            console.error("[admin/auth/password] could not revoke verification session:", err);
+        }),
+        isAuthorisedAdmin(signIn.user.id, email),
+    ]);
+    if (!authorised) {
         return NextResponse.json({ error: INVALID_CREDENTIALS }, { status: 401 });
     }
 

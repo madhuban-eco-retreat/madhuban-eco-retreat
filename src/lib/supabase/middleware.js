@@ -22,6 +22,14 @@ export async function updateSession(request, response) {
     return response;
   }
 
+  // No Supabase auth cookie means nobody is signed in (every public visitor,
+  // crawler and logged-out page view). There is nothing to refresh, so skip
+  // building a client and calling Supabase at all.
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some(({ name }) => name.startsWith("sb-") && name.includes("-auth-token"));
+  if (!hasAuthCookie) return response;
+
   const supabase = createServerClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY,
@@ -42,16 +50,24 @@ export async function updateSession(request, response) {
     },
   );
 
+  // getSession, not getUser. The proxy's only job here is to refresh an expired
+  // access token and write the new cookies; getSession does exactly that, and
+  // reads the cookie locally the rest of the time. getUser made a network round
+  // trip to Supabase Auth on EVERY request, including each link prefetch in the
+  // admin sidebar, before the page could even start rendering. Whether the user
+  // is genuinely signed in is still verified where it matters: resolveAdminUser
+  // in the admin layout and pages, and assertAdmin in every admin API route.
+  //
   // Refresh the session, but never let it block longer than AUTH_TIMEOUT_MS.
   // Racing against a timeout guarantees the proxy returns even if the Supabase
   // Auth endpoint hangs. Any error (network, timeout, bad config) fails
   // silently so the request is served instead of erroring out.
   try {
     await Promise.race([
-      supabase.auth.getUser(),
+      supabase.auth.getSession(),
       new Promise((_, reject) =>
         setTimeout(
-          () => reject(new Error("supabase.auth.getUser timed out")),
+          () => reject(new Error("supabase.auth.getSession timed out")),
           AUTH_TIMEOUT_MS,
         ),
       ),

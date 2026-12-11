@@ -21,8 +21,15 @@ export async function fetchDashboardData(now = new Date()) {
     const monthEnd = toIso(endOfMonth(now));
     const lastMonthStart = toIso(startOfMonth(new Date(now.getFullYear(), now.getMonth() - 1, 1)));
     const lastMonthEnd = toIso(endOfMonth(new Date(now.getFullYear(), now.getMonth() - 1, 1)));
-    // Fetch all rooms and current-month bookings in parallel
-    const [roomsResult, monthBookingsResult, recentBookingsResult, pendingCountResult] = await Promise.all([
+    // Next weekend, worked out up front so its bookings (when they fall outside
+    // this month) are fetched in the same parallel batch as everything else.
+    const sat = isSaturday(now) ? addDays(now, 7) : isSunday(now) ? addDays(now, 6) : nextSaturday(now);
+    const satStr = toIso(sat);
+    const sunStr = toIso(addDays(sat, 1));
+    const weekendInMonth = satStr >= monthStart && sunStr <= monthEnd;
+    // Every query in one parallel batch: each is a round trip to Supabase, so
+    // running them one after another added directly to page load time.
+    const [roomsResult, monthBookingsResult, recentBookingsResult, pendingCountResult, lastMonthResult, weekendFetched] = await Promise.all([
         supabase
             .from("rooms")
             .select("id, name, slug, is_active, inventory_count")
@@ -53,6 +60,13 @@ export async function fetchDashboardData(now = new Date()) {
             .from("bookings")
             .select("id", { count: "exact", head: true })
             .eq("status", "PENDING_PAYMENT"),
+        supabase
+            .from("bookings")
+            .select("total_amount, status")
+            .not("status", "in", '("CANCELLED","NO_SHOW")')
+            .gte("created_at", `${lastMonthStart}T00:00:00`)
+            .lte("created_at", `${lastMonthEnd}T23:59:59`),
+        weekendInMonth ? Promise.resolve(null) : fetchWeekendBookings(supabase, satStr, sunStr),
     ]);
     const rooms = (roomsResult.data ?? []);
     const monthBookings = (monthBookingsResult.data ?? []);
@@ -68,13 +82,7 @@ export async function fetchDashboardData(now = new Date()) {
         b.created_at < `${monthEnd}T23:59:59` &&
         REVENUE_STATUSES.includes(b.status))
         .reduce((sum, b) => sum + Number(b.total_amount), 0);
-    // Fetch last-month revenue separately (different date range)
-    const { data: lastMonthData } = await supabase
-        .from("bookings")
-        .select("total_amount, status")
-        .not("status", "in", '("CANCELLED","NO_SHOW")')
-        .gte("created_at", `${lastMonthStart}T00:00:00`)
-        .lte("created_at", `${lastMonthEnd}T23:59:59`);
+    const lastMonthData = lastMonthResult.data;
     const lastMonthRevenue = (lastMonthData ?? []).reduce((sum, b) => sum + Number(b.total_amount), 0);
     // ── Stat Card 3: Monthly occupancy + today's free rooms ──────────────────
     const daysUpToToday = eachDayOfInterval({
@@ -115,24 +123,7 @@ export async function fetchDashboardData(now = new Date()) {
     // ── Weekend occupancy alert ───────────────────────────────────────────────
     let weekendAlert = null;
     if (totalInventory > 0) {
-        // Find next Saturday (skip current day if it's a weekend — use next weekend)
-        let sat;
-        if (isSaturday(now)) {
-            sat = addDays(now, 7);
-        }
-        else if (isSunday(now)) {
-            sat = addDays(now, 6);
-        }
-        else {
-            sat = nextSaturday(now);
-        }
-        const sun = addDays(sat, 1);
-        const satStr = toIso(sat);
-        const sunStr = toIso(sun);
-        // Need weekend bookings — fetch if not in monthBookings range
-        const weekendBookings = satStr >= monthStart && sunStr <= monthEnd
-            ? monthBookings
-            : await fetchWeekendBookings(supabase, satStr, sunStr);
+        const weekendBookings = weekendInMonth ? monthBookings : weekendFetched;
         const satOccupied = countOverlapping(weekendBookings.filter((b) => ["CONFIRMED", "CHECKED_IN"].includes(b.status)), satStr);
         const sunOccupied = countOverlapping(weekendBookings.filter((b) => ["CONFIRMED", "CHECKED_IN"].includes(b.status)), sunStr);
         const avgWeekendPct = Math.round(((satOccupied + sunOccupied) / (totalInventory * 2)) * 100);

@@ -1,9 +1,24 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ADMIN_EMAIL } from "@/lib/admin/constants";
 import { ADMIN_SESSION_COOKIE, readAdminSession } from "@/lib/admin/session";
 const ROLE_RANK = { admin: 3, front_desk: 2, read_only: 1 };
+
+export const getSignedInUser = cache(async () => {
+  // getClaims, not getUser. getUser is a network round trip to Supabase Auth on
+  // every call, and the panel was paying it two or three times per click (proxy,
+  // layout, CRM context). getClaims verifies the token's signature and expiry
+  // locally when the project signs with asymmetric JWT keys, and falls back to
+  // the same getUser call when it still uses the legacy shared secret, so it is
+  // never weaker than before. Only id and email are used anywhere in the panel.
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (error || !claims?.sub) return null;
+  return { id: claims.sub, email: claims.email ?? null };
+});
 
 /**
  * Resolves the signed-in user and whether they are authorised for the admin
@@ -21,10 +36,12 @@ const ROLE_RANK = { admin: 3, front_desk: 2, read_only: 1 };
  * Returning the reason (rather than just null) lets the layout say which
  * account is signed in and why it was refused, instead of bouncing to a login
  * page that will succeed and then fail the same way.
+ *
+ * Cached per request (React cache), so the layout, the CRM context and the page
+ * share one lookup instead of each repeating the auth check and profile query.
  */
-export async function resolveAdminUser() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+export const resolveAdminUser = cache(async () => {
+  const user = await getSignedInUser();
   if (!user) return { user: null, profile: null, authorized: false, reason: "signed_out" };
 
   // A live Supabase session is necessary but no longer sufficient. The admin
@@ -61,7 +78,7 @@ export async function resolveAdminUser() {
     return { user, profile: null, authorized: true, reason: null };
   }
   return { user, profile: null, authorized: false, reason: "not_provisioned" };
-}
+});
 
 /** The signed-in user when they may use the admin panel, otherwise null. */
 export async function assertAdmin() {
