@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Receipt, Bed, Calendar, CalendarRange, Tag, Settings, ClipboardList, HelpCircle, LogOut, Menu, X, FileText, ChevronDown, } from 'lucide-react';
+import { LayoutDashboard, Receipt, Bed, Calendar, CalendarRange, Tag, Settings, ClipboardList, HelpCircle, LogOut, Menu, X, FileText, ChevronDown, Users, } from 'lucide-react';
 import { cn } from '@/lib/utils';
 const R2 = process.env.NEXT_PUBLIC_R2_BASE ?? '';
 // The source also listed Souvenir Shop, Gallery, Featured Experiences, Leads
@@ -11,6 +11,7 @@ const R2 = process.env.NEXT_PUBLIC_R2_BASE ?? '';
 // produce 404s. Blog Posts is live and appears below with its own sub-nav.
 const NAV_ITEMS = [
     { icon: LayoutDashboard, label: 'Dashboard', href: '/admin' },
+    { icon: Users, label: 'Sales CRM', href: '/admin/crm' },
     { icon: Calendar, label: 'Bookings', href: '/admin/bookings' },
     { icon: Bed, label: 'Rooms', href: '/admin/rooms' },
     { icon: CalendarRange, label: 'Availability', href: '/admin/availability' },

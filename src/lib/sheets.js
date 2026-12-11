@@ -17,6 +17,13 @@ function buildAuth() {
   });
 }
 
+/** Any spreadsheet shared with the service account (used by the CRM importer). */
+export async function openSpreadsheet(spreadsheetId) {
+  const doc = new GoogleSpreadsheet(spreadsheetId, buildAuth());
+  await doc.loadInfo();
+  return doc;
+}
+
 async function getSheet() {
   const sheetId = process.env.GOOGLE_SHEET_ID;
   if (!sheetId) throw new Error("Missing GOOGLE_SHEET_ID");
