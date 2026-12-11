@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { NextResponse } from "next/server";
-import { resolveAdminUser } from "@/lib/admin/auth";
+import { getSignedInUser, resolveAdminUser } from "@/lib/admin/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { resolveCrmRole, crmCan } from "./core.mjs";
 
@@ -39,13 +39,17 @@ export async function getCrmSettings(db = createAdminClient()) {
  * layout, the page and its components share one lookup.
  */
 export const getCrmContext = cache(async () => {
-  const { user, profile, authorized } = await resolveAdminUser();
-  if (!user || !authorized) return null;
+  // The CRM lookups only need the user id, so they run alongside the admin
+  // profile check instead of waiting for it — one database round trip, not two.
+  const signedIn = await getSignedInUser();
+  if (!signedIn) return null;
   const db = createAdminClient();
-  const [{ data: member }, settings] = await Promise.all([
-    db.from("crm_members").select("*").eq("user_id", user.id).maybeSingle(),
+  const [{ user, profile, authorized }, { data: member }, settings] = await Promise.all([
+    resolveAdminUser(),
+    db.from("crm_members").select("*").eq("user_id", signedIn.id).maybeSingle(),
     getCrmSettings(db),
   ]);
+  if (!user || !authorized) return null;
   const panelRole = profile?.role ?? "admin";
   const role = resolveCrmRole({ panelRole, member: member ?? null });
   return {
