@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { appendLead } from "@/lib/sheets";
 import { checkRateLimit } from "@/lib/ratelimit";
+import { captureWebsiteLead } from "@/lib/crm/website";
 
 // Public endpoint that writes to a Google Sheet: cap every field so one request
 // cannot stuff the sheet, and rate-limit per IP like the other public routes.
@@ -96,6 +97,29 @@ export async function POST(request) {
       { status: 500 },
     );
   }
+
+  // Copy into the CRM as well. The Sheet stays the record of truth for now, so
+  // a CRM problem is logged and never fails the guest's enquiry.
+  await captureWebsiteLead({
+    name,
+    phone,
+    package: clip(body.package),
+    stayType: clip(body.stayType),
+    checkin: clip(body.checkin),
+    guests: clip(body.guests),
+    estimate: clip(body.estimate),
+    landingPage: clip(body.landingPage),
+    utm: {
+      source: clip(body.utmSource),
+      medium: clip(body.utmMedium),
+      campaign: clip(body.utmCampaign),
+      term: clip(body.utmTerm),
+      content: clip(body.utmContent),
+      gclid: clip(body.gclid),
+      wbraid: clip(body.wbraid),
+      gbraid: clip(body.gbraid),
+    },
+  });
 
   return NextResponse.json({ success: true, leadId });
 }
