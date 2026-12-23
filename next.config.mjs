@@ -128,6 +128,18 @@ const nextConfig = {
         permanent: true,
       },
 
+      // Renamed rooms under the old /stay path, ahead of the /stay/:slug rule
+      // so they reach the current page in one hop.
+      {
+        source: "/stay/mud-villa",
+        destination: "/stay-in-ratapani-tiger-reserve/mud-house-standard",
+        permanent: true,
+      },
+      {
+        source: "/stay/pool-side-room",
+        destination: "/stay-in-ratapani-tiger-reserve/pool-side-villa",
+        permanent: true,
+      },
       {
         source: "/stay",
         destination: "/stay-in-ratapani-tiger-reserve",
@@ -143,6 +155,7 @@ const nextConfig = {
         destination: "/about-us",
         permanent: true,
       },
+      { source: "/eco-philosophy", destination: "/about-us", permanent: true },
       { source: "/about/story", destination: "/about-us", permanent: true },
       {
         source: "/about/eco-philosophy",
@@ -208,6 +221,10 @@ const nextConfig = {
       },
 
       { source: "/hotels", destination: "/about-us", permanent: true },
+      // Old theme pages. Matched by path, never by the word "hotel", so new
+      // pages such as /blogs/hotels-near-bhopal can exist.
+      { source: "/hotels/:path*", destination: "/", permanent: true },
+      { source: "/hotel-includes/:path*", destination: "/", permanent: true },
       { source: "/dsc_8879", destination: "/", permanent: true },
       { source: "/tag/island", destination: "/", permanent: true },
       { source: "/icon-boxes", destination: "/", permanent: true },

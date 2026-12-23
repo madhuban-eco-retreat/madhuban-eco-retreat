@@ -143,6 +143,7 @@ const BookingWidget = () => {
                 <div className="relative">
                   <div className="flex space-x-2">
                     <select
+                      aria-label="Adults"
                       value={adults}
                       onChange={(e) => setAdults(parseInt(e.target.value))}
                       className=" bg-warm-beige text-sm font-arial-narrow  font-medium rounded-md py-2 px-3 focus:outline-none text-earth-brown hover:border-charcoal focus:border-charcoal"
@@ -155,6 +156,7 @@ const BookingWidget = () => {
                       <option label="6 Adults" value="6"></option>
                     </select>
                     <select
+                      aria-label="Children"
                       value={children}
                       onChange={(e) => setChildren(parseInt(e.target.value))}
                       className=" bg-warm-beige text-sm font-arial-narrow  font-medium rounded-md py-2 px-3 focus:outline-none text-earth-brown hover:border-charcoal focus:border-charcoal"
@@ -177,6 +179,7 @@ const BookingWidget = () => {
                   Accommodation
                 </label>
                 <select
+                  aria-label="Accommodation type"
                   value={accommodationType}
                   onChange={(e) => setAccommodationType(e.target.value)}
                   className="w-40 rounded-md bg-warm-beige text-sm font-arial-narrow  font-medium text-earth-brown py-2 px-3 focus:outline-none focus:ring-2 focus:ring-charcoal focus:border-transparent"

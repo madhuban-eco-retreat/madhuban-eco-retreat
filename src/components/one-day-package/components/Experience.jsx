@@ -1,4 +1,5 @@
 import React from "react";
+import ClickToPlayVideo from "@/common-components/video/ClickToPlayVideo";
 import { ShieldCheck, Leaf } from "lucide-react";
 
 export const Experience = () => {
@@ -56,16 +57,13 @@ export const Experience = () => {
         </div>
 
         <div className="relative order-1 md:order-2 rounded-md overflow-hidden aspect-[9/16] max-w-[420px] mx-auto lg:ml-auto group border border-white/5 shadow-2xl">
-          <video
-            id="about-video"
+          <ClickToPlayVideo
             src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/day-outing-madhuban.mp4"
-            className="rounded-lg shadow-xl w-full md:h-[70vh] object-cover aspect-[9/16]"
             poster="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/madhuban-eco-retreat-forest-view-hero-section-1.avif"
-            preload="none"
-            loop
-            muted
-            playsInline
-            controls
+            posterAlt="Aerial view of Madhuban Eco Retreat"
+            label="Play the day outing video"
+            sizes="(max-width: 768px) 75vh, 70vh"
+            className="rounded-lg shadow-xl w-full md:h-[70vh] object-cover aspect-[9/16]"
           />
         </div>
       </div>

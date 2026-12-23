@@ -48,7 +48,7 @@ const NewBooking = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const [guests, setGuests] = useState("1 Guest");
-  const [checkIn, setCheckIn] = useState(dayjs());
+  const [checkIn, setCheckIn] = useState(null);
 
   // Get URL parameters
   const checkInParam = searchParams.get("checkIn");
@@ -86,9 +86,9 @@ const NewBooking = () => {
 
   // Auto-fill form data from URL parameters
   useEffect(() => {
-    if (checkInParam) {
-      setCheckIn(dayjs(checkInParam));
-    }
+    // Today's date is filled in here, not as the initial state: the page is
+    // built ahead of time, so the server's "today" would not match the browser's.
+    setCheckIn(checkInParam ? dayjs(checkInParam) : dayjs());
 
     if (adultsParam || childrenParam) {
       const adults = adultsParam ? parseInt(adultsParam) : 2;
@@ -253,6 +253,7 @@ ${guests}`;
               fetchPriority="high"
               width={1200}
               height={400}
+              sizes="100vw"
               alt="Madhuban Eco Retreat lodge exterior at dusk, Ratapani Tiger Reserve, Bhopal"
               className="w-full h-full object-cover"
               src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/banner/desktop/Madhuban_Eco_Retreat_3000x1688.jpg"
@@ -344,7 +345,7 @@ ${guests}`;
                   </div>
 
                   <div className="space-y-2 text-left">
-                    <label className="text-[10px] font-bold tracking-widest text-white uppercase ml-1">
+                    <label id="guests-label" className="text-[10px] font-bold tracking-widest text-white uppercase ml-1">
                       Guests
                     </label>
                     <div className="relative">
@@ -352,6 +353,7 @@ ${guests}`;
                       <FormControl fullWidth>
                         <Select
                           name="guests"
+                          labelId="guests-label"
                           value={guests}
                           onChange={(e) => setGuests(e.target.value)}
                           displayEmpty

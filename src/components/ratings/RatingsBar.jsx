@@ -1,3 +1,4 @@
+import Image from "next/image";
 import TripAdvisorBadge from "./TripAdvisorBadge";
 import { getGoogleRating, GOOGLE_MAPS_URL } from "@/lib/reviews/google";
 
@@ -98,8 +99,7 @@ export default async function RatingsBar() {
             <p className="text-xs text-charcoal/50 uppercase tracking-wider mb-1">
               Award Winner
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/home/Madhuban_Award_Certificate_800x627.jpg"
               alt="TTF Excellence Award 2026 — Best Value Leisure Product, presented to Madhuban Eco Retreat"
               width={160}

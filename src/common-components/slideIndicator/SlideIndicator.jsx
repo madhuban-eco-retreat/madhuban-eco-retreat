@@ -21,13 +21,13 @@ const SlideIndecator = ({ SLIDE_DURATION = 3000, slidesCount = 3 }) => {
     <div className="flex items-center justify-center bg-background">
       <div className="w-full max-w-lg px-6">
         {/* Dot indicators */}
-        <div className="flex gap-2 mb-10">
+        <div className="flex gap-2 mb-10" aria-hidden="true">
           {Array(slidesCount)
             .fill(null)
             .map((_, i) => (
-              <button
+              <span
                 key={i}
-                className="relative h-1.5 flex-1 rounded-full overflow-hidden "
+                className="relative block h-1.5 flex-1 rounded-full overflow-hidden "
                 style={{ backgroundColor: "white" }}
               >
                 {/* Completed dots */}
@@ -48,7 +48,7 @@ const SlideIndecator = ({ SLIDE_DURATION = 3000, slidesCount = 3 }) => {
                     }}
                   />
                 )}
-              </button>
+              </span>
             ))}
         </div>
       </div>

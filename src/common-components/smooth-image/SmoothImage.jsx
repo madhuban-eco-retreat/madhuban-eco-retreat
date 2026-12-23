@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { webPhoto } from "@/lib/web-photos";
 
 /**
  * next/image with the site's photo defaults, so every page loads images the
@@ -10,6 +11,8 @@ import Image from "next/image";
  * - a brand-beige placeholder fills the image box until the photo arrives, so
  *   there are no white holes or late "pops" while scrolling. It is a data URL
  *   that next/image renders on the server, so it works before hydration.
+ * - AVIF photos from the bucket are swapped for a WebP copy the optimiser can
+ *   resize (see lib/web-photos.js).
  * - images are lazy unless the caller marks one `priority` (the hero only).
  *
  * Works in server and client components (no "use client" needed). Use plain
@@ -24,7 +27,7 @@ export const BRAND_PLACEHOLDER =
 const DEFAULT_QUALITY = 80;
 const MAX_QUALITY = 90;
 
-export default function SmoothImage({ quality, placeholder, alt = "", ...props }) {
+export default function SmoothImage({ src, quality, placeholder, alt = "", ...props }) {
   const q = Math.min(Number(quality) || DEFAULT_QUALITY, MAX_QUALITY);
-  return <Image {...props} alt={alt} quality={q} placeholder={placeholder ?? BRAND_PLACEHOLDER} />;
+  return <Image {...props} src={webPhoto(src)} alt={alt} quality={q} placeholder={placeholder ?? BRAND_PLACEHOLDER} />;
 }

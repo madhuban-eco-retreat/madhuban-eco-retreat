@@ -29,11 +29,7 @@ const fadeIn = {
 const GuestsExperiences = () => {
   return (
     <section
-      className="py-8 px-4 bg-cover bg-center bg-no-repeat"
-      style={{
-        backgroundImage:
-          "url('https://res.cloudinary.com/dx3aj7a40/image/upload/v1770624796/ex-bg_qefnmz.jpg')",
-      }}
+      className="py-8 px-4"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div

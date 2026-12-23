@@ -2,6 +2,7 @@
 
 import { track } from "@/lib/analytics";
 import Image from "@/common-components/smooth-image/SmoothImage";
+import ClickToPlayVideo from "@/common-components/video/ClickToPlayVideo";
 import React from "react";
 // import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
@@ -59,10 +60,9 @@ const AccommodationDetail = () => {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
-  const randomImgUrl =
-    accommodation?.galleryImages[
-      Math.floor(Math.random() * accommodation.galleryImages.length)
-    ];
+  // A fixed photo: a random one differs between the server and the browser,
+  // which breaks hydration and downloads two images.
+  const whyChooseImage = accommodation?.galleryImages?.[0];
   // Falls back to the room index rather than a dead /book/[slug] if a page is
   // ever added to the data array before it exists in the booking engine.
   const ctas = STAY_PAGE_CTAS[slug] ?? [
@@ -112,26 +112,19 @@ const AccommodationDetail = () => {
             <div className="md:flex md:items-stretch">
               <div className="md:w-1/2 h-auto">
                 {accommodation.image.toLowerCase().endsWith(".mp4") ? (
-                  <video
-                    style={{ width: "100%", height: "100vh" }}
+                  // The photo is the page's largest element, so it is served
+                  // resized and loads first; the film loads only on tap.
+                  <ClickToPlayVideo
                     src={accommodation.image}
                     poster={accommodation.poster}
-                    aria-label={accommodation.altText}
-                    controls
-                    preload="none"
-                    // autoPlay
-                    // loop
-                    className="w-full object-cover md:min-h-[80vh]"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      console.error(
-                        "Error loading video:",
-                        accommodation.image,
-                      );
-                    }}
-                  >
-                    Your browser does not support the video tag.
-                  </video>
+                    posterAlt={accommodation.altText}
+                    label={`Play video: ${accommodation.altText}`}
+                    priority
+                    // Sized by height: the landscape photo is cropped into a
+                    // tall frame, so a width-based size would look soft.
+                    sizes="(max-width: 768px) 75vh, 150vh"
+                    className="w-full h-screen object-cover md:min-h-[80vh]"
+                  />
                 ) : (
                   <Image
                     src={accommodation.image}
@@ -453,7 +446,7 @@ const AccommodationDetail = () => {
       <StayWhyChooseUs
         points={accommodation?.whyChoosePoints}
         title={accommodation.whyChooseTitle}
-        imageUrl={randomImgUrl}
+        imageUrl={whyChooseImage}
       />
       <CommonFaqs faqs={accommodation.faqs} heading={accommodation.faqsTitle} />
     </>

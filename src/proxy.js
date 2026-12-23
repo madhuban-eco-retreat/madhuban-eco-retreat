@@ -35,6 +35,8 @@ const GONE_PATHS = new Set([
   "/events-category/music",
   "/events-category/nature",
   "/faq_category/data-handling",
+  "/test-page",
+  "/toggable",
 ]);
 
 function isProtectedAdminPath(pathname) {
@@ -95,14 +97,13 @@ export async function proxy(request) {
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
   }
-  if (pathname.includes("hotel")) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
 
   // Only apply to homepage
   if (request.nextUrl.pathname === "/") {
     const url = request.nextUrl.clone();
-    const trackingParams = ["sa", "ved", "fbclid", "gclid"];
+    // Google result-page leftovers only. Ad click ids (gclid, fbclid) must
+    // survive: GA4, Google Ads and Meta use them to credit the click.
+    const trackingParams = ["sa", "ved"];
 
     let hasTrackingParams = false;
     trackingParams.forEach((param) => {
@@ -113,7 +114,7 @@ export async function proxy(request) {
     });
 
     if (hasTrackingParams) {
-      return NextResponse.redirect(url);
+      return NextResponse.redirect(url, 308);
     }
   }
 
