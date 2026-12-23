@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/common-components/smooth-image/SmoothImage";
 import React from "react";
 import { motion } from "framer-motion";
 import { FaAnglesRight } from "react-icons/fa6";
@@ -77,16 +78,14 @@ const StayWhyChooseUs = ({ points = [], title = "", imageUrl = "" }) => {
             })}
           </motion.div>
           <motion.div
-            className="grid   gap-6 rounded-2xl order-1 md:order-2"
+            className="relative overflow-hidden rounded-2xl order-1 md:order-2"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9 }}
             viewport={{ once: true }}
-            style={{
-              backgroundImage: `url(${imageUrl})`,
-              backgroundSize: "cover",
-            }}
-          ></motion.div>
+          >
+            <Image src={imageUrl} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          </motion.div>
         </motion.div>
       </div>
     </section>

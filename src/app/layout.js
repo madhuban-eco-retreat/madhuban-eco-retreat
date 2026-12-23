@@ -48,7 +48,11 @@ export const metadata = {
     "Madhuban Eco Retreat — eco-luxury jungle resort near Ratapani Tiger Reserve, Bhopal. Safari tents, mud houses, glamping & poolside villas. Book direct.",
   metadataBase: new URL("https://www.madhubanecoretreat.com"),
   icons: {
-    icon: "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/logo/madhuban-eco-retreat-bhopal-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/images/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/images/icons/apple-touch-icon.png",
   },
 };
 

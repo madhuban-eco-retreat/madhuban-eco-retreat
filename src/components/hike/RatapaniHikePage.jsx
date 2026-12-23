@@ -234,7 +234,7 @@ export const SCHEMAS = [
     description:
       "Guided 12 km forest hike from the Saru Maru caves to Madhuban Eco Retreat, near Bhopal. Breakfast and lunch included. Minimum 4 guests.",
     image: [IMG.caves],
-    brand: ORG,
+    brand: { "@type": "Brand", name: "Madhuban Eco Retreat" },
     offers: {
       "@type": "Offer",
       name: "Per person, minimum 4 guests",

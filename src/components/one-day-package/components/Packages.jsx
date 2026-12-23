@@ -14,6 +14,7 @@ import {
 import DecorativeHeading from "@/common-components/heading/DecorativeHeading";
 import { waLink } from "@/lib/contact";
 import { motion } from "framer-motion";
+import Image from "@/common-components/smooth-image/SmoothImage";
 import SlideIndecator from "@/common-components/slideIndicator/SlideIndicator";
 
 const inclusions = [
@@ -46,10 +47,14 @@ const heroSlides = [
 
 export const Packages = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  // Furthest slide shown so far. Only slides up to the next one are mounted, so
+  // the photos load as the slideshow reaches them.
+  const [reached, setReached] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+      setReached((prev) => Math.min(prev + 1, heroSlides.length - 1));
     }, 6000);
     return () => clearInterval(interval);
   }, [heroSlides.length]);
@@ -75,12 +80,11 @@ export const Packages = () => {
                 }`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: index === currentSlide ? 1 : 0 }}
-                style={{
-                  backgroundImage: `url(${slide.image})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              ></motion.div>
+              >
+                {index <= reached + 1 && (
+                  <Image src={slide.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                )}
+              </motion.div>
             ))}
             <div className="absolute z-2 left-4 top-4 md:top-8 md:left-8 bg-(--primary-gray2) text-white px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 shadow-xl">
               <span className="text-sm md:text-xl">₹1500</span>

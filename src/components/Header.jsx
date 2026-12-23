@@ -185,7 +185,7 @@ const MainNavigation = () => {
             <img src={LOGO} alt="" className="h-11 md:h-12 w-auto" />
             <span className="flex flex-col leading-none">
               <span className="font-primary text-[19px] md:text-[21px] tracking-[0.2em] text-earth-brown">MADHUBAN</span>
-              <span className="mt-1.5 font-body text-[9.5px] md:text-[10px] font-bold tracking-[0.28em] text-brand-bronze">
+              <span className="mt-1.5 font-body text-[9.5px] md:text-[10px] font-bold tracking-[0.28em] text-earth-brown">
                 ECO RETREAT · RATAPANI
               </span>
             </span>
@@ -258,6 +258,7 @@ const MainNavigation = () => {
             isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
           }`}
           aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
         >
           <nav aria-label="Main" className="h-full overflow-y-auto px-6 pt-4 pb-28">
             <ul className="divide-y divide-earth-brown/10">

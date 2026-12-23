@@ -16,6 +16,13 @@ const BlogDescription = ({ blog }) => {
     '<div class="table-wrapper"><table$1>$2</table></div>'
   );
 
+  // The post title is the page's only h1. Text pasted from Google Docs can bring
+  // its own: whole sentences marked as h1 become paragraphs, short ones h2.
+  data = data?.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, (_, attrs, inner) => {
+    const tag = inner.replace(/<[^>]*>/g, "").trim().length > 90 ? "p" : "h2";
+    return `<${tag}${attrs}>${inner}</${tag}>`;
+  });
+
   useEffect(() => {
     const content = document.querySelector(".discriptionContent");
     if (!content) return;

@@ -48,9 +48,11 @@ export default function HomeBanner() {
             <div className="absolute inset-0 bg-[#3A3123]/15" />
           </div>
         ))}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex gap-2">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex">
           {heroSlides.map((_, index) => (
-            <button key={index} onClick={() => goTo(index)} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "bg-white w-6" : "bg-white/50 w-2"}`} aria-label={`Go to slide ${index + 1}`} />
+            <button key={index} onClick={() => goTo(index)} className="flex h-6 min-w-6 items-center justify-center px-1" aria-label={`Go to slide ${index + 1}`}>
+              <span className={`block h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "bg-white w-6" : "bg-white/50 w-2"}`} />
+            </button>
           ))}
         </div>
       </section>

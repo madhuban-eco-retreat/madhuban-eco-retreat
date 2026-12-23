@@ -198,7 +198,7 @@ const SCHEMA_PRODUCT = (name, desc, image, offers, anchor) => ({
   name,
   description: desc,
   image: [image],
-  brand: { "@id": `${SITE}/#organization` },
+  brand: { "@type": "Brand", name: "Madhuban Eco Retreat" },
   offers: offers.map(([label, price]) => ({
     "@type": "Offer",
     name: label,

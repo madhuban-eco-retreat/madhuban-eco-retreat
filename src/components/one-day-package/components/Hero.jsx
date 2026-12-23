@@ -2,17 +2,20 @@
 
 import React from "react";
 import { waLink } from "@/lib/contact";
+import Image from "@/common-components/smooth-image/SmoothImage";
 
 export const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background with forest pattern overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] hover:scale-110"
-        style={{
-          backgroundImage:
-            "url(https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/madhuban-eco-retreat-forest-view-hero-section-1.avif)",
-        }}
+      <Image
+        src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/day-outing/madhuban-eco-retreat-forest-view-hero-section-1.avif"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="(max-width: 768px) 75vh, 100vw"
+        className="object-cover transition-transform duration-[10s] hover:scale-110"
       />
       <div className="absolute inset-0 forest-gradient" />
 

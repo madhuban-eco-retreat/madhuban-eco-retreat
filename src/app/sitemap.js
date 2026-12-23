@@ -1,40 +1,40 @@
 import { getPublishedBlogSlugs } from "@/lib/blog/queries";
 
+// lastmod is the day the page itself last changed. Update it when you edit a
+// page; never use the build date, or crawlers learn to ignore it.
 const sitemapUrls = [
-  { url: "/", priority: 1.0 },
+  { url: "/", priority: 1.0, lastmod: "2026-12-02" },
 
-  { url: "/about-us", priority: 0.8 },
-  { url: "/stay-in-ratapani-tiger-reserve", priority: 0.8 },
-  { url: "/experiences", priority: 0.8 },
-  { url: "/ratapani-tiger-safari", priority: 0.9 },
-  { url: "/experiences/ratapani-jungle-safari", priority: 0.9 },
-  { url: "/experiences/ratapani-hike-experience", priority: 0.9 },
-  { url: "/dining", priority: 0.8 },
-  { url: "/nearby-attractions", priority: 0.8 },
-  { url: "/gallery", priority: 0.8 },
-  { url: "/contact-us", priority: 0.8 },
-  { url: "/booking", priority: 0.8 },
-  { url: "/day-outing", priority: 0.9 },
-  { url: "/resorts-near-bhopal", priority: 0.9 },
+  { url: "/about-us", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/stay-in-ratapani-tiger-reserve", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/experiences", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/ratapani-tiger-safari", priority: 0.9, lastmod: "2026-12-02" },
+  { url: "/experiences/ratapani-jungle-safari", priority: 0.9, lastmod: "2026-12-23" },
+  { url: "/experiences/ratapani-hike-experience", priority: 0.9, lastmod: "2026-12-23" },
+  { url: "/dining", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/nearby-attractions", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/gallery", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/contact-us", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/booking", priority: 0.8, lastmod: "2026-12-23" },
+  { url: "/day-outing", priority: 0.9, lastmod: "2026-12-23" },
+  { url: "/resorts-near-bhopal", priority: 0.9, lastmod: "2026-12-02" },
 
-  { url: "/experiences/forest-walks-and-nature-trails", priority: 0.8 },
-  { url: "/experiences/bird-watching-and-wilderness", priority: 0.8 },
-  { url: "/experiences/recreational-facilities", priority: 0.8 },
+  { url: "/experiences/forest-walks-and-nature-trails", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/experiences/bird-watching-and-wilderness", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/experiences/recreational-facilities", priority: 0.8, lastmod: "2026-12-02" },
 
-  { url: "/blogs", priority: 0.8 },
-  { url: "/stay-in-ratapani-tiger-reserve/safari-tent", priority: 0.64 },
-  { url: "/stay-in-ratapani-tiger-reserve/mud-house-standard", priority: 0.64 },
-  { url: "/stay-in-ratapani-tiger-reserve/pool-side-villa", priority: 0.64 },
-  { url: "/stay-in-ratapani-tiger-reserve/glamping-tents", priority: 0.64 },
-  { url: "/stay-in-ratapani-tiger-reserve/camping-tent", priority: 0.64 },
+  { url: "/blogs", priority: 0.8, lastmod: "2026-12-02" },
+  { url: "/stay-in-ratapani-tiger-reserve/safari-tent", priority: 0.64, lastmod: "2026-12-23" },
+  { url: "/stay-in-ratapani-tiger-reserve/mud-house-standard", priority: 0.64, lastmod: "2026-12-23" },
+  { url: "/stay-in-ratapani-tiger-reserve/pool-side-villa", priority: 0.64, lastmod: "2026-12-23" },
+  { url: "/stay-in-ratapani-tiger-reserve/glamping-tents", priority: 0.64, lastmod: "2026-12-23" },
+  { url: "/stay-in-ratapani-tiger-reserve/camping-tent", priority: 0.64, lastmod: "2026-12-23" },
 ];
 
 const BASE_URL = "https://www.madhubanecoretreat.com";
 
-// Static pages carry a fixed date rather than Date.now(): stamping every URL
-// with "changed today" on each build tells crawlers nothing and devalues the
-// signal. Posts are different — they carry a real updated_at.
-const STATIC_LASTMOD = new Date("2026-08-01").toISOString().replace("Z", "+00:00");
+// Used only when a post has no date of its own.
+const FALLBACK_LASTMOD = new Date("2026-12-02");
 
 // Refreshed hourly so a newly published post becomes discoverable without
 // waiting for the next deploy.
@@ -49,7 +49,7 @@ export default async function sitemap() {
     const posts = await getPublishedBlogSlugs();
     blogEntries = posts.map((post) => ({
       url: `${BASE_URL}/blogs/${post.slug}`,
-      lastModified: new Date(post.updated_at ?? post.published_at ?? STATIC_LASTMOD),
+      lastModified: new Date(post.updated_at ?? post.published_at ?? FALLBACK_LASTMOD),
       changeFrequency: "weekly",
       priority: 0.64,
     }));
@@ -61,7 +61,7 @@ export default async function sitemap() {
   return [
     ...sitemapUrls.map((item) => ({
       url: `${BASE_URL}${item.url}`,
-      lastModified: STATIC_LASTMOD,
+      lastModified: new Date(item.lastmod),
       priority: item.priority,
       changeFrequency: "weekly",
     })),

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/common-components/smooth-image/SmoothImage";
 import React from "react";
 import { motion } from "framer-motion";
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
@@ -111,16 +112,13 @@ const DiningSpacial = () => {
               })}
             </motion.div>
             <motion.div
-              className="grid   gap-6 rounded-2xl order-1 md:order-2"
+              className="relative overflow-hidden rounded-2xl order-1 md:order-2"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9 }}
-              style={{
-                backgroundImage: `url(https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/dining/dinning-area-image-5-madhuban-eco-retreat.avif)`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            ></motion.div>
+          >
+            <Image src="https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/dining/dinning-area-image-5-madhuban-eco-retreat.avif" alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          </motion.div>
           </motion.div>
         </div>
       </section>

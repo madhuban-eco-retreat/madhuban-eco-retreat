@@ -385,14 +385,12 @@ const safariTentSchema = {
     description:
       "Classic safari-style tent on raised platform with forest views, king bed, open shower, WiFi, AC, meals on the MAP or AP plan and luxury eco amenities.",
     itemOffered: {
-      "@type": "Product",
+      "@type": "HotelRoom",
       name: "Safari Tent House – Ratapani",
       image:
         "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/safari-tent/Safari_Tent_-_Madhuban_Eco_Retreat_Bhopal_pbpcgr.avif",
       description:
         "Premium safari tent stay near Bhopal with streamside views, cane furniture, open-to-sky shower, and eco-luxury comforts.",
-      brand: "Madhuban Eco Retreat",
-      sku: "SAFARI-TENT-01",
     },
   },
 };
@@ -517,12 +515,10 @@ const mudHouseSchema = {
       description:
         "Eco mud house stay without bathtub featuring AC room, verandas, orchard setting, and tribal-inspired design.",
       itemOffered: {
-        "@type": "Product",
+        "@type": "HotelRoom",
         name: "Mud House Standard – Traditional Mud Cottage",
         image:
           "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/mud-house/mud-house-image-madhuban-eco-retreat-bhopal.avif",
-        brand: "Madhuban Eco Retreat",
-        sku: "MUD-HOUSE-1",
       },
     },
     {
@@ -535,12 +531,10 @@ const mudHouseSchema = {
       description:
         "Luxury mud house with bathtub, AC room, verandas, orchard views, and 360-degree rooftop seating.",
       itemOffered: {
-        "@type": "Product",
+        "@type": "HotelRoom",
         name: "Mud House Premium – Mud Cottage with Bathtub",
         image:
           "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/mud-house/mud-house-image-madhuban-eco-retreat-bhopal.avif",
-        brand: "Madhuban Eco Retreat",
-        sku: "MUD-HOUSE-2",
       },
     },
   ],
@@ -648,12 +642,10 @@ const poolsideSchema = {
     description:
       "Poolside villa stay near Bhopal with eco-pool views, luxury amenities, AC, and nature-rich surroundings.",
     itemOffered: {
-      "@type": "Product",
+      "@type": "HotelRoom",
       name: "Pool Side Villa – Ratapani",
       image:
         "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/pool/pool-side-vila-madhuban-eco-retreat-bhopal.avif",
-      brand: "Madhuban Eco Retreat",
-      sku: "POOL-VILLA-01",
     },
   },
   sameAs: [
@@ -765,12 +757,10 @@ const glampingTentSchema = {
     description:
       "Glamping tent stay with king bed, AC, ensuite shower, private lawn sit-out, and eco-luxury amenities near Ratapani.",
     itemOffered: {
-      "@type": "Product",
+      "@type": "HotelRoom",
       name: "Glamping Tent – Ratapani",
       image:
         "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/glamping-tent/glamping-tent-madhuban-eco-retreat-bhopal.avif",
-      brand: "Madhuban Eco Retreat",
-      sku: "GLAMPING-TENT-01",
     },
   },
   sameAs: [
@@ -888,12 +878,10 @@ const nightCampingSchema = {
     description:
       "One night camping at Madhuban Eco Retreat with stay, food, pool access, obstacle course and nature walk.",
     itemOffered: {
-      "@type": "Product",
+      "@type": "HotelRoom",
       name: "Camping Tent – Ratapani",
       image:
         "https://pub-ec3822a2d8d6482db36eb9dadc028ea6.r2.dev/stay/camping-tent/camping-tent-new-madhuban-eco-retreat-bhopal.avif",
-      brand: "Madhuban Eco Retreat",
-      sku: "CAMPING-TENT-01",
     },
   },
   sameAs: [
