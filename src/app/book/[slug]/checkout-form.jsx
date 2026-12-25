@@ -13,6 +13,7 @@ import {
 } from "@/lib/booking/occupancy";
 import { MEAL_PLANS, MEAL_PLAN_CODES, DEFAULT_MEAL_PLAN } from "@/lib/pricing/config.mjs";
 import { hasTariff, formatInr } from "@/lib/pricing/rate-card.mjs";
+import { unitsOfRoomInCart } from "@/lib/booking/cart-units.mjs";
 import { track } from "@/lib/analytics";
 
 /** "two" reads better than "2" in a sentence; anything unexpected falls back to the digit. */
@@ -149,7 +150,7 @@ export function CheckoutForm({
   // Fetch price + availability for one line. Each line is priced for ONE unit;
   // the line's total is the per-unit figure x quantity, since every unit of
   // the same room type on the same dates is priced identically.
-  const fetchLinePrice = useCallback(async (line, couponOverride) => {
+  const fetchLinePrice = useCallback(async (line, unitsWanted, couponOverride) => {
     if (!checkIn || !checkOut || checkOut <= checkIn) return;
     const code = couponAllowed ? (couponOverride !== undefined ? couponOverride : activeCouponRef.current) : "";
     // Only the newest request for a line may write its result. Without this, a
@@ -177,7 +178,7 @@ export function CheckoutForm({
         fetch("/api/booking/check-availability", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ roomId: line.roomId, checkIn, checkOut, units: line.quantity }),
+          body: JSON.stringify({ roomId: line.roomId, checkIn, checkOut, units: unitsWanted }),
         }),
       ]);
       const priceData = await priceRes.json();
@@ -213,10 +214,13 @@ export function CheckoutForm({
   // child just selected was never charged).
   useEffect(() => {
     lines.forEach((l) => {
-      const signature = [checkIn, checkOut, mealPlan, couponAllowed, l.roomSlug, l.adults, l.children, l.infants, l.quantity].join("|");
+      // Lines of the same room type draw on the same units, so changing one
+      // re-checks the others too.
+      const unitsWanted = unitsOfRoomInCart(lines, l.roomSlug);
+      const signature = [checkIn, checkOut, mealPlan, couponAllowed, l.roomSlug, l.adults, l.children, l.infants, l.quantity, unitsWanted].join("|");
       if (pricedSignature.current[l.id] === signature) return;
       pricedSignature.current[l.id] = signature;
-      void fetchLinePrice(l);
+      void fetchLinePrice(l, unitsWanted);
     });
   }, [lines, checkIn, checkOut, mealPlan, couponAllowed, fetchLinePrice]);
 
@@ -229,7 +233,7 @@ export function CheckoutForm({
     const code = couponCode.trim().toUpperCase();
     if (!code || couponCooling || lines.some((l) => l.loadingPrice)) return;
     activeCouponRef.current = code;
-    lines.forEach((l) => void fetchLinePrice(l, code));
+    lines.forEach((l) => void fetchLinePrice(l, unitsOfRoomInCart(lines, l.roomSlug), code));
   }, [couponAllowed, couponCode, couponCooling, lines, fetchLinePrice]);
 
   // Peak / long-weekend nights are priced +20% with no 2+ night discount. Say so
@@ -320,6 +324,7 @@ export function CheckoutForm({
               adults: line.adults,
               children: line.children,
               infants: line.infants,
+              units: unitsOfRoomInCart(lines, line.roomSlug),
               mealPlan: hasTariff(line.roomSlug) ? mealPlan : undefined,
               guestName: guest.name,
               guestEmail: guest.email,

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createRazorpayOrder } from "@/lib/razorpay";
+import { checkOrderAvailability } from "@/lib/booking/availability";
 const BOOKING_WINDOW_MINUTES = 60;
 export async function POST(req) {
     let body;
@@ -20,7 +21,7 @@ export async function POST(req) {
     const { data: booking, error: bookingError } = await supabase
         .from("bookings")
         .select(`
-      id, booking_ref, status, total_amount, created_at,
+      id, booking_ref, status, total_amount, created_at, room_id, checkin, checkout,
       guests!guest_id ( name, email, mobile ),
       rooms!room_id ( name )
     `)
@@ -50,6 +51,18 @@ export async function POST(req) {
             zeroAmount: true,
             bookingRef: booking.booking_ref,
         }, { status: 400 });
+    }
+    // An unpaid booking holds nothing, so the room may have been sold or blocked
+    // since it was created. Last chance to say so before money is taken.
+    try {
+        const availability = await checkOrderAvailability([booking]);
+        if (!availability.available) {
+            return NextResponse.json({ error: "Sorry, this room is no longer available for your dates. You have not been charged. Please choose different dates or contact us." }, { status: 409 });
+        }
+    }
+    catch (err) {
+        console.error("[create-order] availability check failed:", err);
+        return NextResponse.json({ error: "Could not confirm availability. Please try again." }, { status: 500 });
     }
     const amountPaise = Math.round(totalAmount * 100);
     let orderId;

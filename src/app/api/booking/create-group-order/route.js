@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createRazorpayOrder } from "@/lib/razorpay";
+import { checkOrderAvailability } from "@/lib/booking/availability";
 
 const BOOKING_WINDOW_MINUTES = 60;
 
@@ -30,7 +31,7 @@ export async function POST(req) {
   const { data: bookings, error } = await supabase
     .from("bookings")
     .select(`
-      id, booking_ref, status, total_amount, created_at,
+      id, booking_ref, status, total_amount, created_at, room_id, checkin, checkout,
       guests!guest_id ( name, email, mobile ),
       rooms!room_id ( name )
     `)
@@ -56,6 +57,18 @@ export async function POST(req) {
       error: "Use /api/booking/confirm-free for zero-amount bookings",
       zeroAmount: true,
     }, { status: 400 });
+  }
+
+  // Unpaid bookings hold nothing, so check the whole order together before any
+  // money is taken: two rows can otherwise both claim the same last unit.
+  try {
+    const availability = await checkOrderAvailability(bookings);
+    if (!availability.available) {
+      return NextResponse.json({ error: "Sorry, there are no longer enough rooms available for your dates. You have not been charged. Please go back and change your rooms or dates, or contact us." }, { status: 409 });
+    }
+  } catch (err) {
+    console.error("[create-group-order] availability check failed:", err);
+    return NextResponse.json({ error: "Could not confirm availability. Please try again." }, { status: 500 });
   }
 
   const groupRef = bookings.map((b) => b.booking_ref).join("+");

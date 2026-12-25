@@ -6,6 +6,7 @@ import { sendEmail } from "@/lib/resend";
 import { bookingConfirmationGuestEmail } from "@/lib/resend/templates/booking-confirmation-guest";
 import { bookingConfirmationAdminEmail } from "@/lib/resend/templates/booking-confirmation-admin";
 import { createNotification } from "@/lib/admin/notifications";
+import { alertIfOverbooked } from "@/lib/booking/overbooking-alert";
 import { mealPlanFacts } from "@/lib/booking/meal-plan";
 export async function POST(req) {
     let body;
@@ -95,6 +96,7 @@ export async function POST(req) {
             after: { status: "CONFIRMED", payment_status: "paid" },
         },
     });
+    await alertIfOverbooked(supabase, [bookingId]);
     // Send confirmation emails only when status was actually just changed
     if (wasConfirmed) {
         const guest = Array.isArray(booking.guests) ? booking.guests[0] : booking.guests;
