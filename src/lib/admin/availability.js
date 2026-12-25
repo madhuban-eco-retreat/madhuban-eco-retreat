@@ -62,7 +62,7 @@ toDate // YYYY-MM-DD exclusive (day after last visible day)
         supabase
             .from("bookings")
             .select(`
-        id, room_id, checkin, checkout, status, num_adults, num_children,
+        id, room_id, checkin, checkout, status, source, num_adults, num_children,
         guests!guest_id ( name )
       `)
             .not("status", "in", '("CANCELLED","NO_SHOW")')
@@ -89,6 +89,7 @@ toDate // YYYY-MM-DD exclusive (day after last visible day)
             checkin: b.checkin,
             checkout: b.checkout,
             status: b.status,
+            source: b.source,
             num_adults: b.num_adults,
             num_children: b.num_children,
             guest_name: guest?.name ?? "Unknown Guest",

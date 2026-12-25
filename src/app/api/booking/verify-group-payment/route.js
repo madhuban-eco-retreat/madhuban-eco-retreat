@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyPaymentSignature } from "@/lib/razorpay";
+import { alertIfOverbooked } from "@/lib/booking/overbooking-alert";
 import { sendBookingConfirmationEmails } from "@/lib/booking/send-confirmation";
 
 /**
@@ -75,6 +76,8 @@ export async function POST(req) {
     });
     await sendBookingConfirmationEmails(b.id);
   }
+
+  await alertIfOverbooked(supabase, bookingIds);
 
   return NextResponse.json({ ok: true, bookingRefs: bookings.map((b) => b.booking_ref) });
 }

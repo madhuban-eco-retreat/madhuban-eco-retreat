@@ -5,7 +5,7 @@ import { format, parseISO, addMonths, subMonths, addDays, subDays, startOfMonth,
 import { ChevronLeft, ChevronRight, CalendarRange, X, AlertTriangle, } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Modal, Select, TextArea, Input, Badge, Card, } from "@/components/admin/ui";
-import { computeCellState, blockedUnitsFor, } from "@/lib/admin/availability-utils";
+import { computeCellState, blockedUnitsFor, holdsUnit, } from "@/lib/admin/availability-utils";
 import { BLOCK_REASON_OPTIONS, CUSTOM_BLOCK_REASON } from "@/lib/admin/block-reasons";
 // ─── Color mapping ────────────────────────────────────────────────────────────
 // Traffic-light reading of what is left: green = every unit free, amber = some
@@ -38,6 +38,9 @@ function cellTooltip(room, date, cellState) {
     const lines = [`${room.name} — ${format(parseISO(date), "d MMM yyyy")}`, availabilityLabel(cellState)];
     if (cellState.occupied > 0) {
         lines.push(`${cellState.occupied} booked`);
+    }
+    if (cellState.unpaid > 0) {
+        lines.push(`${cellState.unpaid} unpaid online (not holding a unit)`);
     }
     for (const bl of cellState.blocks) {
         const units = blockedUnitsFor(bl, cellState.inventory);
@@ -355,6 +358,7 @@ function SidePanel({ rooms, selectedCell, onClose, onBlock, onRemoveBlock, }) {
             </p>
             <p className="mt-0.5 font-body text-xs text-charcoal/50">
               {cellState.occupied} booked · {cellState.blocked} blocked
+              {cellState.unpaid > 0 && ` · ${cellState.unpaid} unpaid online`}
             </p>
           </div>
 
@@ -380,6 +384,9 @@ function SidePanel({ rooms, selectedCell, onClose, onBlock, onRemoveBlock, }) {
                         {statusLabel(b.status)}
                       </Badge>
                     </div>
+                    {!holdsUnit(b) && (<p className="mt-1.5 font-body text-xs text-charcoal/50">
+                        Started online, not paid. Not holding a unit.
+                      </p>)}
                     <a href={`/admin/bookings/${b.id}`} className="mt-2 inline-block font-body text-xs text-earth-brown hover:underline underline-offset-4">
                       View booking →
                     </a>
