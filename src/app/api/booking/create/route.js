@@ -19,7 +19,7 @@ export async function POST(req) {
     if (!parsed.success) {
         return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
     }
-    const { roomSlug, checkIn, checkOut, adults, children, infants, guestName, guestEmail, guestPhone, specialRequests, couponCode, mealPlan, } = parsed.data;
+    const { roomSlug, checkIn, checkOut, adults, children, infants, guestName, guestEmail, guestPhone, specialRequests, couponCode, mealPlan, units, } = parsed.data;
     try {
         // Calculate pricing (also validates room exists)
         const pricing = await calculatePricing({
@@ -32,11 +32,14 @@ export async function POST(req) {
             couponCode,
             mealPlan,
         });
-        // Re-check availability at point of booking
+        // Re-check availability at point of booking, for every unit of this room
+        // type in the order: the rows created before this one are still unpaid,
+        // so they do not show up as taken.
         const availability = await checkAvailability({
             roomId: pricing.roomId,
             checkIn,
             checkOut,
+            unitsRequested: units,
         });
         if (!availability.available) {
             return NextResponse.json({ error: availability.reason }, { status: 409 });

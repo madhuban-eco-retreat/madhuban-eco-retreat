@@ -49,6 +49,9 @@ export const createBookingSchema = z.object({
     children,
     infants,
     mealPlan,
+    // How many units of this room type the whole order wants. Each call still
+    // books one; this is what availability is checked against.
+    units: z.number().int().min(1).max(20).optional().default(1),
     guestName: z.string().min(1).max(100),
     guestEmail: z.string().email(),
     guestPhone: z.string().refine(isValidPhone, PHONE_ERROR),

@@ -6,6 +6,7 @@ import { bookingConfirmationGuestEmail } from "@/lib/resend/templates/booking-co
 import { bookingConfirmationAdminEmail } from "@/lib/resend/templates/booking-confirmation-admin";
 import { createNotification } from "@/lib/admin/notifications";
 import { mealPlanFacts } from "@/lib/booking/meal-plan";
+import { checkOrderAvailability } from "@/lib/booking/availability";
 import { checkRateLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -53,7 +54,7 @@ export async function POST(req) {
         .from("bookings")
         .select(`
       id, booking_ref, status, total_amount, base_amount, gst_amount,
-      discount_amount, coupon_code, created_at,
+      discount_amount, coupon_code, created_at, room_id,
       checkin, checkout, num_adults, num_children, source, special_requests, internal_notes,
       guests!guest_id ( name, email, mobile ),
       rooms!room_id ( name, slug )
@@ -85,6 +86,19 @@ export async function POST(req) {
     if (!Number.isFinite(totalAmount) || totalAmount > 0) {
         console.warn(`[confirm-free] refused: booking ${bookingId} has a balance of ${totalAmount}`);
         return NextResponse.json({ error: "This booking requires payment." }, { status: 400 });
+    }
+
+    // Same last check create-order makes: an unpaid booking holds nothing, so the
+    // room may have been sold or blocked since it was created.
+    try {
+        const availability = await checkOrderAvailability([booking]);
+        if (!availability.available) {
+            return NextResponse.json({ error: "Sorry, this room is no longer available for your dates. Please choose different dates or contact us." }, { status: 409 });
+        }
+    }
+    catch (err) {
+        console.error("[confirm-free] availability check failed:", err);
+        return NextResponse.json({ error: "Could not confirm availability. Please try again." }, { status: 500 });
     }
 
     const { error: updateError } = await supabase
